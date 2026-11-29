@@ -19,8 +19,13 @@ subject here.
 - [`docs/decisions.md`](docs/decisions.md): what has been decided, and by whom.
 - [`docs/process.md`](docs/process.md): the process proposed here: who writes, in what stages, with
   what checks.
-- [`skill/sci-writer/`](skill/sci-writer/): the same process as a skill for agents (draft, under
-  test).
+- [`skill/sci-edit/`](skill/sci-edit/): editorial review and AI-draft rescue skill (v0.1, under
+  snippet-based evaluation; designed to complement `BWBrook/research-advisor`).
+- [`evals/sci-edit/`](evals/sci-edit/): 8-snippet evaluation pack (5 real AI-accreted excerpts from
+  public `BWBrook` repositories, 2 planted-error review fixtures, and 1 clean control) with
+  deterministic Tier 1 checks.
+- [`skill/sci-writer/`](skill/sci-writer/): earlier omnibus process skill (draft 0.3, kept as
+  reference while the two-skill `sci-edit` / `sci-draft` split is developed).
 - [`examples/rc-dates/`](examples/rc-dates/): the first test, composing an article afresh against
   editing it in place, with five writers.
 - [`docs/sources/`](docs/sources/): summaries of the published guidance and evidence.
@@ -48,7 +53,12 @@ writers were Astra, Terra (`gpt-6.1-terra`), Claude Opus 5.5, Claude Fable 5.2 a
 readers were Sol and Carbon (`gemini-4-carbon-high`); Sol ran the truth and coverage checks; Fable
 designed and ran the test and wrote it up. Fable ran and scored the cold reads in
 `examples/silurian-brief/cold-reads/` on 19 November 2026; the readers were Sol (OpenAI
-`gpt-6.2-sol`) and Gemini (Google, through `agy` 1.5.12).
+`gpt-6.2-sol`) and Gemini (Google, through `agy` 1.5.12). On 29 November 2026 Google Gemini 4 Neon
+(Antigravity) reviewed `labarba/sciwrite`, designed the two-skill `sci-edit` / `sci-draft` split to
+complement `BWBrook/research-advisor`, harvested the public-repository snippet pack in
+`evals/sci-edit/`, drafted `skill/sci-edit/` v0.1, and ran Iteration 1 baseline-vs-v0.1 subagent
+evaluations; OpenAI Codex (`gpt-6.2-sol`, via `codex-delegate`) ran the blinded cross-lab Tier 1
+fidelity and assertion audit.
 
 ## Citation
 

@@ -3,6 +3,30 @@
 What has been decided, by whom. Proposals stay in `docs/founding-note.md` until Barry's reading of a
 worked example confirms them.
 
+## 2026-11-29: two craft skills complementing `research-advisor`, hill-climbed on short snippets (Barry)
+
+Barry shifted development from `rc-dates` / `silurian-brief` whole-draft comparisons to a lighter,
+faster loop focused on what rules and skills improve scientific writing rather than comparing
+models:
+
+- **Focus on systems, not model bake-offs:** "it's not so much which *model* writes better (which is
+  what the blinded tests were meant to reveal); it's more about what system/rules/skill help most."
+- **Two focused craft skills that complement `research-advisor`:**
+  - `sci-edit` to review and rescue existing drafts (AI-authored drafts and human student drafts),
+    complementing Track A's fresh-writer and pre-`scrivmark` polish workflow in
+    `BWBrook/research-advisor` without imposing competing multi-agent orchestration.
+  - `sci-draft` to write clean first drafts of journal articles and two-page briefs from settled
+    evidence, complementing Track A/B/C communication in `research-advisor`.
+  - Barry approved this division of labour ("Yes! This is really an excellent proposal for the
+    division of labour. I heartily approve!").
+- **Short snippets and selective human oracle:** Judging 2,000-word blinded drafts was too taxing
+  and hard to separate. Hill-climbing instead uses short, high-signal snippets (100–250 words),
+  with automated and cross-lab agent checks as a first filter and Barry as a selective blind oracle
+  ranking short `A`/`B` pairs.
+- **Starting order:** Build and hill-climb `sci-edit` first using real AI-accreted excerpts from
+  public `BWBrook` repositories (`dSDM`, `terra_prisca`, `silurian_plants`, `dwarf-nova-memory`),
+  plus `labarba/sciwrite`-style planted-error review fixtures and a clean restraint control.
+
 ## 2026-11-19: hypotheses to test, in Barry's words (Barry)
 
 These are Barry's views with his own qualifications kept. They direct the first test and are not

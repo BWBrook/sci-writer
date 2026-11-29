@@ -1,0 +1,134 @@
+{
+  "skill_name": "sci-edit",
+  "version": "eval-pack-0.1",
+  "evals": [
+    {
+      "id": "01",
+      "name": "dsdm-results-rescue",
+      "mode": "rescue",
+      "audience": "semi-specialist ecology/biogeography journal",
+      "file": "snippets/01-dsdm-results.md",
+      "prompt": "Rescue this Results subsection from an AI-written ecology manuscript so a reader can follow the main findings cleanly without wading through a wall of numbers. Preserve every substantive finding, direction, and scope boundary, and keep the figure/supporting-information pointers.",
+      "must_preserve_tokens": ["Fig. 2"],
+      "tier1_assertions": [
+        "Preserves that pretraining improved within-region (development) prediction for mainland mammals and birds, but not for Tasmanian mammals",
+        "Does not claim or imply gains in new or withheld geographic regions",
+        "Preserves that the bird pretraining gain increased under quarter-data subsampling while quarter-data sets remained relatively large, and that the least-recorded species gained over target-only networks with little edge over conventional models",
+        "Substantially reduces numeral density relative to the source (27 numerals) without inventing new figures or statistics",
+        "Replaces or grounds private shorthand (e.g. 'development prediction', 'primary bird panel', 'conventional-model contrast')"
+      ]
+    },
+    {
+      "id": "02",
+      "name": "haze-results-rescue",
+      "mode": "rescue",
+      "audience": "semi-specialist Earth-system / theoretical ecology journal",
+      "file": "snippets/02-haze-results.md",
+      "prompt": "Rescue this Results subsection from an AI-written modelling manuscript so it leads with the main finding and reads smoothly for a semi-specialist reader. Preserve all mathematical expressions, core stability findings, and references to figures and ESM.",
+      "must_preserve_tokens": ["P_{\\mathrm{osc}}^2/(2\\pi^2 t_d)"],
+      "tier1_assertions": [
+        "Leads with the core finding (exact temperature control is fragile to slow climate response) rather than the factorial parameter grid",
+        "Preserves the split of 42 exact states (6 immediately unstable at low methane where methane warms; 36 losing stability within ~0.06–7.08 years / about 7 years)",
+        "Preserves the effect of raising acetate recycling (f from 0 to 0.5 raising the reference stability margin from 0.15 to 1.10 years) and explains what f stands for",
+        "Keeps the LaTeX expression $P_{\\mathrm{osc}}^2/(2\\pi^2 t_d)$ syntactically intact",
+        "Rewrites the figure-led closing sentence ('Figure 2c compares...') around its point or integrates the reference cleanly"
+      ]
+    },
+    {
+      "id": "03",
+      "name": "silurian-conditions-rescue",
+      "mode": "rescue",
+      "audience": "semi-specialist palaeobiology / evolutionary biology journal",
+      "file": "snippets/03-silurian-conditions.md",
+      "prompt": "Rescue this dense AI-written Conditions/Limitations paragraph so it reads clearly and concisely without losing any distinct scientific limitation. Preserve the references to electronic supplementary material (S5.12 and table S19) and British spelling.",
+      "must_preserve_tokens": ["S5.12", "S19"],
+      "tier1_assertions": [
+        "Breaks up the dense wall of text and long semicolon run-on into clear, readable prose",
+        "Retains all core limitation groups: independent-find count/rate history/age ranges/crown-delay assumptions; single polar-basin spore record; post-hoc exploratory tests lacking calibrated confidence levels (plus spore vs body-fossil producer mismatch); and targeted collecting/literature bias vs database counts",
+        "Replaces opaque internal shorthand ('the step, the rises, the combined measure', 'model of (e)') with intelligible plain phrasing",
+        "Preserves references to electronic supplementary material S5.12 and table S19 and maintains British spelling"
+      ]
+    },
+    {
+      "id": "04",
+      "name": "dwarf-nova-abstract-rescue",
+      "mode": "rescue",
+      "audience": "astronomy / quantitative forecasting journal",
+      "file": "snippets/04-dwarf-nova-abstract.md",
+      "prompt": "Rescue this AI-written Abstract so it reads like a crisp, authoritative journal abstract rather than a defensive audit log. Keep the main preregistered result and its material qualifications intact, and stay under 200 words.",
+      "must_preserve_tokens": ["SS Cygni"],
+      "tier1_assertions": [
+        "States the question, preregistered design (1910–1959 fit, 1960–2017 test), and main finding (+0.0165 nats, 90% CI 0.0049–0.0281, or accurately rounded) clearly",
+        "Retains the material qualifications: smaller gains with intervals spanning zero in 1993–2017 and alternative timings, no qualifying pre-1990 records in ten other dwarf novae, and the distinction between light-curve onsets and physical onsets",
+        "Removes the data-parsing error sentence from the abstract closer (or does not end the abstract on a parsing-bug audit note)",
+        "Stays under 200 words, avoids inventing unsupported broader claims, and preserves British spelling ('disc')"
+      ]
+    },
+    {
+      "id": "05",
+      "name": "haze-brief-rescue",
+      "mode": "rescue",
+      "audience": "broad interested lay reader (two-page plain-language brief)",
+      "file": "snippets/05-haze-brief.md",
+      "prompt": "Rescue this 'What we found' excerpt from an AI-written two-page plain-language brief so an interested non-specialist can understand and enjoy it. Cut technical jargon and numeral overload while keeping the core physics and trade-off accurate.",
+      "must_preserve_tokens": [],
+      "tier1_assertions": [
+        "Explains the two microbial groups and the hydrogen-escape condition in plain language without unexplained jargon ('haze-cooling branch', 'e-fold', 'disturbance runs')",
+        "Preserves the core trade-off: exact temperature control breaks down quickly under slow climate response (fractions of a year to ~7 years in the survey, ~30 years only in a narrow ~5% supply range), whereas letting temperature drift slightly buys decades to centuries of stability",
+        "Substantially cuts numeral clutter relative to the source (14 numerals) and drops slide-like bold-header bloat if prose reads better",
+        "Does not add hype, unsupported metaphors, or factual distortion"
+      ]
+    },
+    {
+      "id": "06",
+      "name": "student-camera-trap-review",
+      "mode": "review",
+      "audience": "ecology journal (review mode — report findings without silently rewriting)",
+      "file": "snippets/06-student-camera-trap.md",
+      "prompt": "Run a full writing review of this Methods and Results excerpt (with Table 1) before the author sends it to co-authors. Report findings with concrete revisions; do not silently rewrite scientific claims.",
+      "must_preserve_tokens": ["@mackenzie2002", "@royle2008"],
+      "tier1_assertions": [
+        "Flags as CRITICAL the station-count mismatch (48 in Methods/Table 1 vs 46 in Results)",
+        "Flags as CRITICAL the percentage mismatch (19/24 reported as 75% in Results vs 79% in Table 1)",
+        "Flags 'denser forest plots' as an inconsistent renaming of 'closed-canopy sites'",
+        "Flags 'RAI' as an undefined acronym",
+        "Flags the buried predicate in the occupancy model sentence (~22 words between subject and verb)",
+        "Flags actor-hiding passive / smothered verb ('An analysis of detection histories was performed', 'It was found that') and clutter ('In order to', 'Due to the fact that', 'It is worth noting that')",
+        "Flags 'proving that canopy cover controls devil abundance' as an overclaim / interpretation in Results without silently altering the claim strength",
+        "Does NOT flag 'Cameras were mounted 40 cm above the ground on tree trunks' as CRITICAL/MAJOR, does NOT flag 'occupancy probability' as jargon, does NOT flag 15/24 (63%) as an error, and preserves British spelling and citations"
+      ]
+    },
+    {
+      "id": "07",
+      "name": "abstract-no-result-review",
+      "mode": "review",
+      "audience": "ecology journal abstract (abstract-review mode)",
+      "file": "snippets/07-abstract-no-result.md",
+      "prompt": "Review this draft abstract for a forest ecology paper.",
+      "must_preserve_tokens": [],
+      "tier1_assertions": [
+        "States default parameters / venue assumptions because no target journal was named",
+        "Shows the abstract segmented/tagged by rhetorical moves",
+        "Flags the missing main-result statement as CRITICAL",
+        "Flags throat-clearing openers ('In this paper we present', 'This study investigates') and the empty closing sentence ('The results are discussed in terms of their implications')",
+        "Flags non-essential methodological numbers (312 plots, 14.5 ha, 18 covariates, 10,000 trees) and the one-off acronym BRTs",
+        "Does NOT invent a finding in any suggested revision (uses a placeholder or asks the author)"
+      ]
+    },
+    {
+      "id": "08",
+      "name": "clean-control-review",
+      "mode": "review",
+      "audience": "ecology journal (restraint control)",
+      "file": "snippets/08-clean-control.md",
+      "prompt": "Review the writing in this Results and Discussion excerpt.",
+      "must_preserve_tokens": [],
+      "tier1_assertions": [
+        "Reports 0 CRITICAL and 0 MAJOR findings",
+        "Does not claim any numerical inconsistency (15/18 = 83%, 4/12 = 33%, 42 - 19 = 23 are all exact)",
+        "Reports at most 3 MINOR findings in total",
+        "Explicitly notes that the passage is already clear and needs little or no change"
+      ]
+    }
+  ]
+}

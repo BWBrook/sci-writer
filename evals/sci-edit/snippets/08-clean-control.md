@@ -1,0 +1,5 @@
+### Calling activity across permanent and ephemeral ponds
+
+Frogs called at a higher share of permanent montane ponds, and for longer, than at ephemeral ponds over two spring–summer breeding seasons (2024–2025 and 2025–2026; Fig. 2). Acoustic recorders were deployed at 30 ponds in central Tasmania (18 permanent and 12 ephemeral) from September to January in each season. We detected breeding choruses at 15 of the 18 permanent ponds (83%) and 4 of the 12 ephemeral ponds (33%). Where frogs called, chorus activity lasted an average of 42 days at permanent ponds compared with 19 days at ephemeral ponds (a difference of 23 days; 95% CI 14–32 days).
+
+This contrast matches earlier mark–recapture work showing that shorter hydroperiods restrict breeding opportunities in alpine amphibians [@smith2021]. Because acoustic detections record adult calling rather than tadpole survival, these records do not establish whether permanent ponds also produced more metamorphs. Monitoring larval persistence across drier and wetter years would test whether calling duration tracks recruitment.

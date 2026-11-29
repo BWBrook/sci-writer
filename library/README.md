@@ -56,6 +56,7 @@ of the original method, which is not committed because its metadata names a thir
 | `HairuFan_research-writing-rhetorical-skill` | github.com/HairuFan/research-writing-rhetorical-skill | `2454afa` | Apache-2.0 |
 | `FonaTech_Academic_Writing_Skills` | github.com/FonaTech/Academic_Writing_Skills | `086d3a5` | MIT |
 | `K-Dense-AI_scientific-writing/SKILL.md` | github.com/K-Dense-AI/scientific-agent-skills, `skills/scientific-writing/SKILL.md`, fetched 19 November 2026 | main | MIT |
+| `labarba_sciwrite` | github.com/labarba/sciwrite (Lorena A. Barba, Pass 6 by Kyle Niemeyer; v1.0.0) | `5b2ef3b` | CC BY 4.0 (skill/docs/evals), BSD 3-Clause (tools) |
 
 ## Other files
 
