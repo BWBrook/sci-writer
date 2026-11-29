@@ -27,6 +27,26 @@ models:
   public `BWBrook` repositories (`dSDM`, `terra_prisca`, `silurian_plants`, `dwarf-nova-memory`),
   plus `labarba/sciwrite`-style planted-error review fixtures and a clean restraint control.
 
+## 2026-11-29: prose preferences confirmed from `sci-edit` Iteration 1 blind read (Barry)
+
+Confirmed from Barry's blind reading of three A/B rescue pairs (`evals/sci-edit/results/iter-01.md`):
+
+- **Connected prose over bold-header lists:** "The single paragraph is preferred over numbered
+  points (in general, not strictly). Although dot points can break up text, they're unfortunately
+  now seen as a classic AI tic, especially with a bolded first sentence on each point."
+- **Avoid RLHF-sweet expressiveness:** Expressive pop-science phrasing can cross into "classic
+  AI-formed prose that had been RLHFed to sound sweet... it just 'smelled' of AI." Prefer clear,
+  plain prose without folksy openings or aphorisms, while watching that plain prose does not turn
+  dense.
+- **Do not sacrifice narrative flow to cut numbers:** On `01-dsdm-results`, Barry preferred the
+  version with "better narrative flow, more readable (right balance of numbers vs explanatory
+  text)" over a version whose sentence length swelled (27.9 words/sentence) while trying to
+  paraphrase away numerals.
+- **Additional AI tics and habits to moderate:** `"genuinely"`, padded transitions like `"also
+  mattered"`, `"establishes X, not Y"` antitheses, and over-leaning on semicolons to break up long
+  sentences.
+- **Cold snippets work:** "I still prefer to evaluate cold snippets like this!"
+
 ## 2026-11-19: hypotheses to test, in Barry's words (Barry)
 
 These are Barry's views with his own qualifications kept. They direct the first test and are not

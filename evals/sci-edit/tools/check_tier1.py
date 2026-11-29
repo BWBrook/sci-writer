@@ -19,10 +19,11 @@ from pathlib import Path
 
 WATCH_WORDS = (
     "quiet", "quietly", "silence", "silent", "-shaped", "landscape", "delve",
-    "crucial", "crucially", "notably", "importantly", "robust", "nuanced",
-    "underscore", "underscores", "highlight", "highlights", "pivotal",
-    "striking", "strikingly", "tapestry", "interplay", "multifaceted",
-    "testament", "bolster", "showcase", "serves as", "stands as",
+    "crucial", "crucially", "genuinely", "notably", "importantly", "robust",
+    "nuanced", "underscore", "underscores", "highlight", "highlights",
+    "pivotal", "striking", "strikingly", "tapestry", "interplay",
+    "multifaceted", "testament", "bolster", "showcase", "serves as",
+    "stands as", "also mattered", "also depended",
 )
 HEDGES = (
     "may", "might", "could", "possibly", "potentially", "perhaps", "suggest",
@@ -87,6 +88,7 @@ def prose_metrics(text: str) -> dict:
     hedges = 0
     parens = 0
     em_dashes = text.count("—")
+    semicolons = text.count(";")
     antitheses = len(ANTITHESIS_RE.findall(cleaned))
     long_sents = 0
     paras = 0
@@ -136,6 +138,7 @@ def prose_metrics(text: str) -> dict:
         "hedges_per_100w": round(100 * hedges / w_denom, 2),
         "parentheses": parens,
         "em_dashes": em_dashes,
+        "semicolons": semicolons,
         "antitheses": antitheses,
         "sentences_over_35w": long_sents,
         "watch_words": sorted(watch_hits),
@@ -221,7 +224,7 @@ def main() -> int:
             print(f"  Words:     {sm['words']} -> {cm['words']}")
             print(f"  Numerals:  {sm['numerals']} ({sm['numerals_per_100w']}/100w) -> {cm['numerals']} ({cm['numerals_per_100w']}/100w)")
             print(f"  W/sent:    {sm['words_per_sentence']} -> {cm['words_per_sentence']} (sents>35w: {sm['sentences_over_35w']} -> {cm['sentences_over_35w']})")
-            print(f"  Em-dashes: {sm['em_dashes']} -> {cm['em_dashes']} | Antitheses: {sm['antitheses']} -> {cm['antitheses']}")
+            print(f"  Em-dashes: {sm['em_dashes']} -> {cm['em_dashes']} | Semicolons: {sm['semicolons']} -> {cm['semicolons']} | Antitheses: {sm['antitheses']} -> {cm['antitheses']}")
             print(f"  Watch:     {sm['watch_words']} -> {cm['watch_words']}")
         else:
             rs = result["review_stats"]
