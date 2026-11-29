@@ -1,0 +1,81 @@
+{
+  "skill_name": "sci-edit",
+  "version": "micro-eval-pack-0.1",
+  "evals": [
+    {
+      "id": "m01",
+      "name": "dsdm-new-regions",
+      "mode": "rescue",
+      "audience": "semi-specialist ecology journal (Results)",
+      "file": "micro/m01-dsdm-new-regions.md",
+      "prompt": "Rescue this single Results paragraph from an AI-written ecology paper so the main pattern and ensemble contrast come through cleanly without a wall of decimals. Preserve all substantive findings, directions, and `(Fig. 3)`.",
+      "must_preserve_tokens": ["Fig. 3"],
+      "tier1_assertions": [
+        "Preserves that in new bird regions neural networks modestly outperformed conventional models (~+0.003 AUC) regardless of pretraining, while fine-tuning's regional contrasts were mixed (positive in two regions, negative in one)",
+        "Preserves that 50:50 averaging with conventional predictions yielded a much larger gain (~+0.010 AUC across most of the 73 species), with virtually no difference between pretrained and single-species ensembles",
+        "Reduces numeral clutter meaningfully from the source (17 numerals) without awkward paraphrases or bloated sentences",
+        "Does not claim pretraining added an ensemble advantage or invent numbers"
+      ]
+    },
+    {
+      "id": "m02",
+      "name": "haze-fragile",
+      "mode": "rescue",
+      "audience": "semi-specialist Earth-system / theoretical ecology journal (Results)",
+      "file": "micro/m02-haze-fragile.md",
+      "prompt": "Rescue this single Results paragraph from an AI-written modelling paper so it leads with the main finding and reads smoothly for a semi-specialist. Preserve all mathematical expressions, core stability findings, and figure/ESM pointers.",
+      "must_preserve_tokens": ["P_{\\mathrm{osc}}^2/(2\\pi^2 t_d)"],
+      "tier1_assertions": [
+        "Leads with the main finding (exact temperature control is fragile to slow climate response) rather than the parameter grid",
+        "Preserves the 42-state split (6 immediately unstable at low methane where methane warms; 36 losing stability within ~0.06–7.08 years / about 7 years) and the reference recycling effect (f from 0 to 0.5 widening the margin from 0.15 to 1.10 years)",
+        "Keeps $P_{\\mathrm{osc}}^2/(2\\pi^2 t_d)$ intact and explains what f stands for",
+        "Does NOT end with a figure-led sentence ('Figure 2c compares...'); integrates figure 2c cleanly around the finding"
+      ]
+    },
+    {
+      "id": "m03",
+      "name": "haze-invasions",
+      "mode": "rescue",
+      "audience": "semi-specialist Earth-system / theoretical ecology journal (Results)",
+      "file": "micro/m03-haze-invasions.md",
+      "prompt": "Rescue this single Results paragraph from an AI-written modelling paper so the timescale-mismatch mechanism reads clearly without losing the core conditions or evidence pointers (`figure 4a`, `figure 4b`, `ESM S10`).",
+      "must_preserve_tokens": ["ESM S10"],
+      "tier1_assertions": [
+        "Preserves that all 24 invasions drove the resident below one cell (even where coexistence is locally stable), and starting from a lifeless planet at 283 K failed identically",
+        "Preserves the timescale mismatch (resident lost in 10–70 years with <=0.4 K temperature shift vs 1,000–13,500 years for climate to cross T*)",
+        "Preserves that 10x faster methane response changed nothing and only 1,000x faster (~10 yr) allowed acetogen invasions (not claimed for both directions!) to assemble coexistence in place",
+        "Preserves figure 4a, figure 4b, and ESM S10 while tightening sentence flow and clarifying f"
+      ]
+    },
+    {
+      "id": "m04",
+      "name": "dwarf-nova-checks",
+      "mode": "rescue",
+      "audience": "astronomy / quantitative forecasting journal (Results)",
+      "file": "micro/m04-dwarf-nova-checks.md",
+      "prompt": "Rescue this single Results paragraph from an AI-written forecasting paper so a reader grasps how sensitive the result is to outburst timing without drowning in nats and parenthetical intervals. Keep `(Fig. 3)` and `Appendix C`.",
+      "must_preserve_tokens": ["Fig. 3", "Appendix C"],
+      "tier1_assertions": [
+        "Preserves that the gain survived rescoring against point onset estimates (~0.0154 nats) and the censoring audit left all 441 outcomes unchanged",
+        "Preserves that report-window outcomes with baseline B2 yielded smaller gains whose intervals spanned zero on both clocks, and that the paired clock contrast was small and spanned zero",
+        "Does NOT convert intervals spanning zero into claims of zero effect or identical clocks",
+        "Reduces numeral density meaningfully relative to the source (16 numerals) while keeping sentences crisp"
+      ]
+    },
+    {
+      "id": "m05",
+      "name": "dwarf-nova-brief",
+      "mode": "rescue",
+      "audience": "broad interested lay reader (two-page plain-language brief)",
+      "file": "micro/m05-dwarf-nova-brief.md",
+      "prompt": "Rescue this short 'Outburst length helped' excerpt from a two-page plain-language brief so an interested non-specialist gets the clear takeaway and its honest limits without stumbling over raw 'nats of log score' decimals.",
+      "must_preserve_tokens": [],
+      "tier1_assertions": [
+        "Translates or demotes raw 'nats of log score' decimals so a general reader grasps the scale through concrete anchors (about 9% longer median quiet spell when outburst length doubles; roughly a seventh of what recent timing adds; positive in 8 of 10 six-year blocks)",
+        "Preserves that the primary test across 441 forecasts met its pre-set rule, while planned sub-period (1993–2017) and long/short checks were inconclusive",
+        "Preserves the post-review re-timing checks (similar gain on single estimated start dates; smaller gains with uncertainty intervals including zero on report-rebuilt start windows)",
+        "Avoids RLHF-sweet hype, bold-header lists, and unsupported claims"
+      ]
+    }
+  ]
+}
