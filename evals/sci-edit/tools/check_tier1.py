@@ -157,7 +157,7 @@ def spelling_drift(source: str, candidate: str) -> list[str]:
 
 def strip_author_note(text: str) -> tuple[str, bool]:
     parts = re.split(
-        r"\n+(?:---\s*\n+)?\*(?:Author notes?|Notes?):?\*",
+        r"\n+(?:---\s*\n+)?\*(?:Author notes?|Notes?):\*?",
         text,
         maxsplit=1,
         flags=re.I,

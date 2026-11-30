@@ -12,7 +12,7 @@ description: >
   sci-draft), or changing scientific claims.
 license: CC-BY-SA-4.0
 metadata:
-  version: "0.2.0-dev"
+  version: "0.3.0-dev"
   repository: https://github.com/BWBrook/sci-writer
   attribution: >
     Review passes, Gotchas, and abstract move-tagging adapted from
@@ -79,12 +79,20 @@ Apply these in every mode without exception:
   `rescue` mode, make at most light trims). Never rewrite good prose just to
   demonstrate effort.
 
-## Moderation, not bans
+## Voice, moderation, and restraint
 
-No valid writing device is banned: passive voice, em-dashes, negations, hedges,
-and contrasts all have legitimate uses. Watch for **clusters** and purposeless
-repetition—and do **not** add em-dashes, dramatic fragments, or artificial
-sentence-length swings to make prose sound lively.
+- **Default to active voice** unless circumstances directly dictate passive
+  (such as routine Methods steps where the actor is irrelevant, or genuine
+  topic-first emphasis). Name who did what (`we removed`, `we re-timed`,
+  `we compared`) rather than letting abstract "recipes" or analyses act on
+  their own.
+- **Prefer occasional parentheses over em-dashes** for light asides or brief
+  glosses; keep em-dashes rare.
+- **Moderate, never ban.** Passive voice, negations, hedges, and contrasts all
+  have legitimate uses. Watch for **clusters** and purposeless repetition—and
+  do **not** add dramatic fragments, announce-then-explain colons (`"X shows
+  why Y is so Z:"`), or artificial sentence-length swings to make prose sound
+  lively.
 
 Could every revised sentence be read aloud to a colleague without sounding like
 a performance? If not, simplify it.

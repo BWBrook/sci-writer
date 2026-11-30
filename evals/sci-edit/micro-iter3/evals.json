@@ -1,0 +1,86 @@
+{
+  "skill_name": "sci-edit",
+  "version": "micro-eval-pack-iter3",
+  "evals": [
+    {
+      "id": "m06",
+      "name": "insurance-amplitude",
+      "mode": "rescue",
+      "audience": "semi-specialist ecology journal (Results)",
+      "context": "Stochastic Ricker competition model testing whether sharing a common environment buffers total-abundance variability (R = ratio of shared-to-independent mean squared CV; R < 1 buffers, R > 1 amplifies; SD = environmental innovation SD).",
+      "file": "micro-iter3/m06-insurance-amplitude.md",
+      "prompt": "Rescue this Results paragraph from an AI-written theoretical ecology paper so the main pattern and richness-driven reversal come through immediately without drowning the reader in grid decimals. Keep `(Fig. 2A)` and British spelling.",
+      "must_preserve_tokens": ["Fig. 2A"],
+      "tier1_assertions": [
+        "Opens with the core finding (growing environmental fluctuations weaken shared-exposure buffering and can reverse it into destabilisation at higher richness) rather than 'In the matched amplitude grid'",
+        "Preserves the 4-species decline (~0.017 to ~0.96, confirmed by the independent-seed grid), the 8-species reversal to 1.55 (1.52–1.58) at SD 1.0 vs 2-species 0.55, and that opposing signs still beat aligned responses under shared exposure (~190x at SD 0.1 down to 2.4x at SD 1.3)",
+        "Cuts secondary numeral clutter cleanly without introducing unsupported exclusivity, long semicolon chains, or awkward paraphrases",
+        "Preserves (Fig. 2A) and British spelling ('destabilising')"
+      ]
+    },
+    {
+      "id": "m07",
+      "name": "species-richness-horizon",
+      "mode": "rescue",
+      "audience": "semi-specialist ecology / quantitative methods journal (Results)",
+      "context": "Forecasting additional species discovered when a biological survey is extended by a multiple t (0.25x to 2x initial sample size) across 14,736 Ecological Register test cases from held-out references, comparing calibrated singleton shrinkage against Shen-Chao-Lin and smoothed Good-Toulmin baselines.",
+      "file": "micro-iter3/m07-species-richness-horizon.md",
+      "prompt": "Rescue this Results excerpt from an AI-written quantitative ecology paper so the reader grasps the overall accuracy gain, horizon dependence, and bias/overprediction trade-off without wading through four-element decimal lists. Keep `@fig-discovery`, `Table S1`, and `$t$`.",
+      "must_preserve_tokens": ["@fig-discovery", "Table S1"],
+      "tier1_assertions": [
+        "Preserves overall loss reductions (16.3% vs Shen-Chao-Lin; 33.0% vs smoothed Good-Toulmin; RMSE 2.78 vs 3.40 and 4.00) across 14,736 reference-absent cases",
+        "Preserves steep horizon dependence relative to Shen-Chao-Lin (negligible at t = 0.25 up to ~42.6% at t = 2, with median realised discoveries of 1–4 species)",
+        "Preserves modest negative bias (underprediction) and severe-overprediction rates staying below the 5% study ceiling (rising to 3.08% at t = 2)",
+        "Substantially trims the 4-element decimal arrays by pointing cleanly to @fig-discovery / Table S1 while keeping sentences crisp"
+      ]
+    },
+    {
+      "id": "m08",
+      "name": "eprp-triton",
+      "mode": "rescue",
+      "audience": "semi-specialist palaeobiology journal (Results)",
+      "context": "Audit of shared palaeobiology databases and software; this paragraph reports duplicate rows in the 2023 Triton planktonic foraminifera database (@fenton2021TritonSpecieslevelDatabase) and how conservative deduplication affects a downstream palaeolatitude analysis.",
+      "file": "micro-iter3/m08-eprp-triton.md",
+      "prompt": "Rescue this Results paragraph from an AI-written palaeobiology audit so it reads directly in active voice without abstract actors ('a conservative recipe removes...'). Preserve `[@fenton2021TritonSpecieslevelDatabase]`, `(Supplement S2)`, `(Fig. 2C)`, and all core counts.",
+      "must_preserve_tokens": ["@fenton2021TritonSpecieslevelDatabase", "Supplement S2", "Fig. 2C"],
+      "tier1_assertions": [
+        "Uses clear active voice and concrete actors rather than abstract recipes/analyses acting on their own",
+        "Preserves 28,832 excess rows and conservative removal of 16,260 lower-priority cross-source rows with recorded depth",
+        "Preserves downstream impact: 1,388 of 2,267 comparable lineage bin means changed (411 by >= 1 degree) and 1–8 of 491 lineage-pair classifications changed across four rules",
+        "Preserves citation [@fenton2021TritonSpecieslevelDatabase], Supplement S2, and Fig. 2C cleanly without semicolons or AI tics"
+      ]
+    },
+    {
+      "id": "m09",
+      "name": "silurian-rock-area",
+      "mode": "rescue",
+      "audience": "semi-specialist palaeobiology / evolutionary biology journal (Results)",
+      "context": "Testing whether lower preserved North American non-marine rock area or a lower share of palynological studies reporting trilete spores before the oldest vascular-plant body fossil (426.7 Ma) can explain why older ancestors (444–452 Ma) left no body fossils.",
+      "file": "micro-iter3/m09-silurian-rock-area.md",
+      "prompt": "Rescue this Results paragraph from an AI-written palaeobiology paper so the key irony—that rock area and spore share drop enough to explain the earlier gap yet fail the late-Silurian sanity check—stands out immediately. Preserve the post-hoc disclosure and references to electronic supplementary material S5.8, S5.10, and S5.12.",
+      "must_preserve_tokens": ["S5.8", "S5.10", "S5.12"],
+      "tier1_assertions": [
+        "Fronts the central punchline cleanly: both external proxies drop enough before the oldest find to account for a 444–452 Ma gap, yet rock area (and the post-hoc combined product) fails because it predicts far too few late-Silurian finds (0.45 expected vs >= 13 observed of 48)",
+        "Preserves the post-hoc disclosure that the stage-by-stage product was chosen after seeing both measures",
+        "Preserves that the rock-area shortfall holds across every inventory and an independent compilation, while spore share alone predicts too few in literature-augmented inventories and turns on fossil ages in database-backed counts",
+        "Preserves electronic supplementary material S5.8, S5.10, and S5.12 without semicolon walls or opaque phrasing"
+      ]
+    },
+    {
+      "id": "m10",
+      "name": "eprp-brief",
+      "mode": "rescue",
+      "audience": "broad interested lay reader (two-page plain-language brief)",
+      "context": "What we found section of a two-page plain-language brief summarising what AI agents uncovered when auditing shared fossil databases, analysis packages, and published spreadsheets.",
+      "file": "micro-iter3/m10-eprp-brief.md",
+      "prompt": "Rescue this 'What we found' excerpt from a two-page plain-language brief into clear, connected, active-voice prose for an interested non-specialist. Drop the bold-header numbered list and avoid numeral fatigue while keeping all four concrete failure modes accurate.",
+      "must_preserve_tokens": ["Paleobiology Database"],
+      "tier1_assertions": [
+        "Converts the bold-header numbered list into connected, readable prose without RLHF-sweet hype or AI tics",
+        "Preserves all four failure modes accurately: missing deposited mollusk records (~1 in 5 on 23 Oct 2026), shifting/inconsistent ages (460 intervals; >4,100 microfossil ages off by >10,000 yr), software bugs (nearly half of test points misdated by up to 3 Myr; text-vs-number comparison passing 100 past threshold 5), and failed recomputations (printed ~1 in 3,000 trillion vs actual 0.316 / ~1 in 3; spreadsheet row mismatches)",
+        "Uses active voice cleanly and keeps sentences crisp and uncrowded",
+        "Does not exaggerate prevalence or invent claims beyond the source"
+      ]
+    }
+  ]
+}

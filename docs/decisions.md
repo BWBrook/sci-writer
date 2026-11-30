@@ -57,7 +57,8 @@ interactive HTML scorer (`evals/sci-edit/results/iter-02.md`):
 - **Explanatory colon announce-then-explain is an AI tic:** Flagged `"shows why the margin is so
   narrow:"` as an AI tic.
 - **Active voice in briefs:** Preferred `"After an external review, we re-timed..."` over nominalised
-  `"re-timing the outbursts... showed"` ("Active voice is better.").
+  `"re-timing the outbursts... showed"` ("Active voice is better."). Followed up across all prose:
+  "In general, I prefer the active voice unless circumstances directly dictate otherwise."
 - **Dominant remaining AI-rescue problem is "wood for trees":** Flagged on 7 of 10 cards even after
   sentence length, semicolons, and fidelity were fixed — rescues still walk through lab codes and
   sub-case grids instead of fronting the mechanism/takeaway and demoting internal labels.

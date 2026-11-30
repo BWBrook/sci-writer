@@ -54,9 +54,11 @@ Flag and propose concise fixes for:
   in Intro/Discussion, logical links between sentences, and accurate
   transitions (`However` must mark a real contrast).
 - **AI-prose clusters (flag only when clustered or intrusive):** stacked
-  `not X, but Y` / `rather than` antitheses, aphoristic closers, generic
-  importance inflation (`crucial`, `pivotal`, `underscore`, `robust`,
-  `landscape`), or numeral avalanches that hide the pattern in Results.
+  `not X, but Y` / `rather than` antitheses, announce-then-explain colons
+  (`"X shows why Y is so narrow:"`), aphoristic closers, generic importance
+  inflation (`crucial`, `pivotal`, `genuinely`, `underscore`, `robust`,
+  `landscape`), bold-header lists in prose, semicolon-spliced long sentences,
+  or numeral avalanches that hide the pattern in Results.
 - **Section roles:**
   - *Introduction:* Funnel from known → explicit gap (`MAJOR` if missing) →
     what this paper does (`MAJOR` if missing).
