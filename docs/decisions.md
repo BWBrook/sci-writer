@@ -47,6 +47,23 @@ Confirmed from Barry's blind reading of three A/B rescue pairs (`evals/sci-edit/
   sentences.
 - **Cold snippets work:** "I still prefer to evaluate cold snippets like this!"
 
+## 2026-11-30: prose preferences and scorer format confirmed from `sci-edit` Iteration 2 (Barry)
+
+Confirmed from Barry's blind reading of five single-paragraph micro-snippets (`m01–m05`) via the
+interactive HTML scorer (`evals/sci-edit/results/iter-02.md`):
+
+- **Prefer occasional parentheticals over em-dashes:** "I liked its use of occasional
+  parentheticals (I do this a fair amount, in preference to em-dashes)."
+- **Explanatory colon announce-then-explain is an AI tic:** Flagged `"shows why the margin is so
+  narrow:"` as an AI tic.
+- **Active voice in briefs:** Preferred `"After an external review, we re-timed..."` over nominalised
+  `"re-timing the outbursts... showed"` ("Active voice is better.").
+- **Dominant remaining AI-rescue problem is "wood for trees":** Flagged on 7 of 10 cards even after
+  sentence length, semicolons, and fidelity were fixed — rescues still walk through lab codes and
+  sub-case grids instead of fronting the mechanism/takeaway and demoting internal labels.
+- **Interactive side-by-side HTML A/B scorer works:** Short single-paragraph snippets with separate
+  `+`/`−` tag chips and notes inside each Option A and Option B card were rated "*really* excellent".
+
 ## 2026-11-19: hypotheses to test, in Barry's words (Barry)
 
 These are Barry's views with his own qualifications kept. They direct the first test and are not
