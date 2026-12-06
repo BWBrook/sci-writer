@@ -27,6 +27,12 @@ subject here.
 - [`evals/sci-edit/`](evals/sci-edit/): snippet evaluation packs (Iteration 1 review + rescue
   baseline, plus Iterations 2–4 single-paragraph micro-eval packs `m01–m18` harvested from public
   `BWBrook` repositories), deterministic Tier 1 checks, and a blinded diff-highlighted HTML scorer.
+- [`skill/sci-draft/`](skill/sci-draft/): *de novo* drafting skill (**v0.1.0-dev**, under active
+  cross-lab evaluation) for composing journal articles and two-page plain-language briefs from
+  settled evidence (Decision Blueprint, Claim Index, Explicit Cut List, Argument-Ordered Paragraph
+  Skeleton, unified voice composition, and bundled `scripts/draft_check.py`).
+- [`evals/sci-draft/`](evals/sci-draft/): Track B and Track A *de novo* drafting evaluation tools,
+  including a strictly blinded side-by-side HTML A/B scorer (`tools/build_draft_scorer_html.py`).
 - [`skill/sci-writer/`](skill/sci-writer/): earlier omnibus process skill (draft 0.3, kept as
   reference while the two-skill `sci-edit` / `sci-draft` split is developed).
 - [`examples/rc-dates/`](examples/rc-dates/): the first test, composing an article afresh against
@@ -70,7 +76,11 @@ Gemini 4 Hydrogen — and Gemini 4 Neon adjudicated their reviews (`evals/sci-ed
 into `skill/sci-edit/` v0.5.0-rc, validated it on the held-out `BWBrook/dsipa-dev` manuscript across
 Claude Sonnet 5.5, Codex `gpt-6.2-sol`, and Gemini 4 Neon (audited blind by Codex `gpt-6.2-astra`
 and Barry; `evals/sci-edit/results/heldout-dsipa.md`), stamped `sci-edit` v1.0.0, and installed it
-as a shared skill.
+as a shared skill. On 6 December 2026 Google Gemini 4 Neon drafted `skill/sci-draft/` v0.1.0-dev
+and `evals/sci-draft/tools/build_draft_scorer_html.py`, and ran Iteration 1 Track B controlled
+blind drafting on `BWBrook/terra_prisca` across Gemini 4 Neon and OpenAI Codex Terra
+(`gpt-6.1-terra`), with blinded cross-lab fidelity and cold-reader auditing by OpenAI Codex Sol
+(`gpt-6.2-sol`).
 
 ## Citation
 
