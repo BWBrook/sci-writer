@@ -65,6 +65,21 @@ interactive HTML scorer (`evals/sci-edit/results/iter-02.md`):
 - **Interactive side-by-side HTML A/B scorer works:** Short single-paragraph snippets with separate
   `+`/`−` tag chips and notes inside each Option A and Option B card were rated "*really* excellent".
 
+## 2026-12-06: prose preferences and diff-highlighted scorer from `sci-edit` Iteration 3 (Barry)
+
+Confirmed from Barry's blind reading of five fresh micro-snippets (`m06–m10`, `evals/sci-edit/results/iter-03.md`):
+
+- **First-person active voice without wordiness:** Confirmed preference for first-person active voice
+  (`m06`, `m08`, `m10`), paired with concision (`m10`: liked first-person active voice on one option
+  and tighter length on the other).
+- **Spreadsheet prose still fails:** On `m07` (both-weak), reciting parallel metrics (raw loss,
+  percentage reduction, RMSE) and repeating horizon tags in consecutive sentences still felt
+  `Too dense` and `Wood for trees`.
+- **Vague filler flagged:** Flagged `"bear on older ancestors"` (`m09`) as an AI tic.
+- **Diff-highlighted blind scorer requested:** For faster comparison across more snippets, show the
+  original snippet with word-level diffs highlighted for each blinded option (plus a clean-prose
+  toggle).
+
 ## 2026-11-19: hypotheses to test, in Barry's words (Barry)
 
 These are Barry's views with his own qualifications kept. They direct the first test and are not

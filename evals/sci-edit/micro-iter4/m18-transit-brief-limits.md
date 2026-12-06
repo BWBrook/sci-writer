@@ -1,0 +1,5 @@
+- **It is one locked test of one edition.** It covers one catalogue edition and one season of TESS observations, with one large failure.
+- **Scoring needs a measured transit.** We measured 70% of predicted opportunities, and 92% of those where TESS was observing at the predicted time (C046). A transit that is far off schedule or poorly observed can go unmeasured.
+- **The extra checks used the same light.** Independent programs re-analysed the same TESS data; no new telescope observations or pixel-level checks were made.
+- **Multi-planet systems remain hard.** An exploratory set with several catalogued planets per star was too small to inform (C044).
+- **One measurement run was repeated.** The output path was corrected and the unchanged frozen code rerun in full. The repeat preserved every previously completed result (C045).

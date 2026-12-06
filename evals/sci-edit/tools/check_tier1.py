@@ -23,7 +23,7 @@ WATCH_WORDS = (
     "nuanced", "underscore", "underscores", "highlight", "highlights",
     "pivotal", "striking", "strikingly", "tapestry", "interplay",
     "multifaceted", "testament", "bolster", "showcase", "serves as",
-    "stands as", "also mattered", "also depended",
+    "stands as", "bear on", "also mattered", "also depended",
 )
 HEDGES = (
     "may", "might", "could", "possibly", "potentially", "perhaps", "suggest",
@@ -44,6 +44,9 @@ UK_TO_US = {
     "optimisation": "optimization",
     "normalisation": "normalization",
     "organise": "organize",
+    "stabilise": "stabilize",
+    "stabilises": "stabilizes",
+    "destabilises": "destabilizes",
     "disc": "disk",
 }
 
@@ -51,6 +54,9 @@ NEG_RE = re.compile(r"\b(not|no|never|neither|nor|cannot|without)\b|n't\b", re.I
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’-]*")
 SENT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\[“\"(])")
 ANTITHESIS_RE = re.compile(r"\bnot only\b|\brather than\b|\bnot [a-z]+,\s+but\b", re.I)
+PARTICIPLE_TAIL_RE = re.compile(
+    r",\s+(?:thereby\s+)?(?!during|including|according|following|using|regarding|concerning|excluding|notwithstanding)[a-z]{3,}ing\b"
+)
 
 
 def clean_prose(text: str) -> str:
@@ -91,6 +97,8 @@ def prose_metrics(text: str) -> dict:
     semicolons = text.count(";")
     antitheses = len(ANTITHESIS_RE.findall(cleaned))
     long_sents = 0
+    participle_tails = 0
+    short_run_max = 0
     paras = 0
     watch_hits: set[str] = set()
 
@@ -113,9 +121,15 @@ def prose_metrics(text: str) -> dict:
         low_block = block.lower()
         bsents = [s for s in SENT_RE.split(block) if s.strip()]
         sents += len(bsents)
+        cur_short = 0
         for s in bsents:
-            if len(WORD_RE.findall(s)) > 35:
+            sw = len(WORD_RE.findall(s))
+            if sw > 35:
                 long_sents += 1
+            if PARTICIPLE_TAIL_RE.search(s):
+                participle_tails += 1
+            cur_short = cur_short + 1 if sw < 15 else 0
+            short_run_max = max(short_run_max, cur_short)
         numerals += count_numerals(block)
         negations += len(NEG_RE.findall(block))
         hedges += sum(low.count(h) for h in HEDGES)
@@ -140,6 +154,8 @@ def prose_metrics(text: str) -> dict:
         "em_dashes": em_dashes,
         "semicolons": semicolons,
         "antitheses": antitheses,
+        "participle_tails": participle_tails,
+        "short_run_max": short_run_max,
         "sentences_over_35w": long_sents,
         "watch_words": sorted(watch_hits),
     }
@@ -157,7 +173,7 @@ def spelling_drift(source: str, candidate: str) -> list[str]:
 
 def strip_author_note(text: str) -> tuple[str, bool]:
     parts = re.split(
-        r"\n+(?:---\s*\n+)?\*(?:Author notes?|Notes?):\*?",
+        r"\n+(?:---\s*\n+)?(?:[-*]\s+)?\*{0,2}(?:Author (?:notes?|checks?)|Notes?):\*{0,2}",
         text,
         maxsplit=1,
         flags=re.I,

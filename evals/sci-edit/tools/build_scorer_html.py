@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
-"""Build a strictly blinded standalone HTML A/B scorer from an eval pack and blind dir.
+"""Build a strictly blinded standalone HTML A/B scorer with word-level diffs.
 
 Standard library only. Reads ONLY evals.json, source snippets, and blind/<id>-{A,B}.md;
 never reads blind-key.json, so unblinded labels can never leak into the HTML.
 
+Features:
+- Compact Original block (open by default, collapsible) above Option A and Option B
+- Word-level inline diffs against the Original (with tiny stop-word noise islands merged)
+- Sticky global view switch: Diff (all) | Added only | Clean prose
+- Separate + / - tag chips and optional note field inside BOTH Option A and Option B cards
+- Free text selection (no card-click hijack) and live copyable verdicts summary
+
 Usage:
   python3 evals/sci-edit/tools/build_scorer_html.py \
-    --evals evals/sci-edit/micro-iter3/evals.json \
+    --evals evals/sci-edit/micro-iter4/evals.json \
     --eval-root evals/sci-edit \
-    --blind-dir local/eval-runs/sci-edit/iter-03/blind \
-    --title "sci-edit · Iteration 3 Blind A/B Scorer" \
-    --summary-header "sci-edit Iteration 3 verdicts:" \
-    --out local/eval-runs/sci-edit/iter-03/scorer.html
+    --blind-dir local/eval-runs/sci-edit/iter-04/blind \
+    --title "sci-edit · Iteration 4 Blind A/B Scorer" \
+    --summary-header "sci-edit Iteration 4 verdicts:" \
+    --out local/eval-runs/sci-edit/iter-04/scorer.html
 """
 from __future__ import annotations
 
 import argparse
+import difflib
 import html
 import json
 import re
@@ -39,15 +47,25 @@ NEG_TAGS = [
     "Lost nuance",
 ]
 
+STOP_BRIDGE = {
+    "a", "an", "the", "of", "in", "on", "to", "for", "at", "by", "as", "or",
+    "and", "but", "is", "are", "was", "were", "be", "that", "this", "it",
+    "with", "from", "its", "their", "our", "we", "not", "no", "if",
+}
+
+PARA_TOKEN = "\u2029"  # internal paragraph-break sentinel
+
 
 def md_inline_to_html(text: str) -> str:
     s = html.escape(text.strip())
-    # Strip markdown heading prefix if present inside a snippet
     s = re.sub(r"^#{1,6}\s+", "", s)
-    # Minimal readable math rendering for common tokens
+    # Readable math rendering for common tokens
     s = re.sub(r"\$([A-Za-z])\s*=\s*([0-9.\-]+)\$", r"<i>\1</i> = \2", s)
     s = re.sub(r"\$([A-Za-z])\$", r"<i>\1</i>", s)
-    s = s.replace(r"$P_{\mathrm{osc}}^2/(2\pi^2 t_d)$", "<i>P</i><sub>osc</sub><sup>2</sup>/(2&pi;<sup>2</sup><i>t</i><sub><i>d</i></sub>)")
+    s = s.replace(
+        r"$P_{\mathrm{osc}}^2/(2\pi^2 t_d)$",
+        "<i>P</i><sub>osc</sub><sup>2</sup>/(2&pi;<sup>2</sup><i>t</i><sub><i>d</i></sub>)",
+    )
     s = s.replace(r"$P_{\mathrm{osc}}$", "<i>P</i><sub>osc</sub>")
     s = s.replace(r"$t_d$", "<i>t</i><sub><i>d</i></sub>")
     # Bold then italics
@@ -56,19 +74,181 @@ def md_inline_to_html(text: str) -> str:
     return s
 
 
-def split_paragraphs(raw: str) -> list[str]:
-    paras = []
+def extract_clean_blocks(raw: str) -> list[str]:
+    """Split a snippet into paragraph/list-item strings, dropping bare headings."""
+    blocks: list[str] = []
     for block in re.split(r"\n\s*\n", raw.strip()):
         b = block.strip()
         if not b or re.fullmatch(r"#{1,6}\s+.*", b):
             continue
-        # Handle numbered lists in source excerpts cleanly as individual lines
+        # Numbered list
         if re.match(r"^\d+\.\s+", b):
             for item in re.split(r"\n(?=\d+\.\s+)", b):
-                paras.append(md_inline_to_html(" ".join(item.split())))
+                blocks.append(" ".join(item.split()))
+        # Bullet list
+        elif re.match(r"^[-*]\s+", b):
+            for item in re.split(r"\n(?=[-*]\s+)", b):
+                blocks.append(" ".join(item.split()))
         else:
-            paras.append(md_inline_to_html(" ".join(b.split())))
-    return paras
+            blocks.append(" ".join(b.split()))
+    return blocks
+
+
+def split_paragraphs_html(raw: str) -> list[str]:
+    return [md_inline_to_html(b) for b in extract_clean_blocks(raw)]
+
+
+def tokenize_for_diff(raw: str) -> list[str]:
+    """Tokenize cleaned blocks into whitespace-separated tokens plus PARA_TOKEN breaks."""
+    blocks = extract_clean_blocks(raw)
+    tokens: list[str] = []
+    for i, block in enumerate(blocks):
+        if i > 0:
+            tokens.append(PARA_TOKEN)
+        # Strip leading markdown list bullets and multi-word bold wrappers so diff spans never split unmatched **
+        clean = re.sub(r"^(?:[-*]|\d+\.)\s+", "", block)
+        clean = re.sub(r"\*\*([^*]+)\*\*", r"\1", clean)
+        for tok in clean.split():
+            tokens.append(tok)
+    return tokens
+
+
+def norm_key(tok: str) -> str:
+    """Comparison key that ignores pure markdown wrappers (**bold**, *ital*) and case."""
+    if tok == PARA_TOKEN:
+        return PARA_TOKEN
+    k = tok.replace("**", "").replace("*", "").replace("$", "")
+    return k.lower()
+
+
+def merge_noisy_opcodes(
+    opcodes: list[tuple[str, int, int, int, int]],
+    src_keys: list[str],
+    dst_keys: list[str],
+) -> list[tuple[str, int, int, int, int]]:
+    """Merge tiny 1-2 stop-word/punctuation 'equal' islands wedged between edits."""
+    if len(opcodes) < 3:
+        return opcodes
+    merged: list[tuple[str, int, int, int, int]] = []
+    i = 0
+    while i < len(opcodes):
+        op = opcodes[i]
+        if (
+            op[0] == "equal"
+            and merged
+            and merged[-1][0] != "equal"
+            and i + 1 < len(opcodes)
+            and opcodes[i + 1][0] != "equal"
+        ):
+            eq_keys = src_keys[op[1]:op[2]]
+            has_para = PARA_TOKEN in eq_keys
+            stripped = [re.sub(r"^[^\w]+|[^\w]+$", "", k) for k in eq_keys]
+            short_noise = (
+                not has_para
+                and len(eq_keys) <= 2
+                and all((w == "" or w in STOP_BRIDGE or len(w) <= 2) for w in stripped)
+            )
+            if short_noise:
+                prev = merged.pop()
+                nxt = opcodes[i + 1]
+                merged.append(("replace", prev[1], nxt[2], prev[3], nxt[4]))
+                i += 2
+                continue
+        merged.append(op)
+        i += 1
+
+    # Second pass: coalesce adjacent non-equal blocks
+    final: list[tuple[str, int, int, int, int]] = []
+    for op in merged:
+        if final and final[-1][0] != "equal" and op[0] != "equal":
+            prev = final.pop()
+            final.append(("replace", prev[1], op[2], prev[3], op[4]))
+        else:
+            final.append(op)
+    return final
+
+
+def join_tokens_html(tokens: list[str]) -> str:
+    """Render a span of non-paragraph tokens cleanly as HTML."""
+    text = " ".join(t for t in tokens if t != PARA_TOKEN)
+    return md_inline_to_html(text) if text else ""
+
+
+def build_diff_paragraphs(src_raw: str, dst_raw: str) -> tuple[list[str], dict]:
+    """Return paragraph-preserving inline diff HTML and factual edit summary stats."""
+    src_toks = tokenize_for_diff(src_raw)
+    dst_toks = tokenize_for_diff(dst_raw)
+    src_keys = [norm_key(t) for t in src_toks]
+    dst_keys = [norm_key(t) for t in dst_toks]
+
+    sm = difflib.SequenceMatcher(None, src_keys, dst_keys, autojunk=False)
+    opcodes = merge_noisy_opcodes(sm.get_opcodes(), src_keys, dst_keys)
+
+    paras: list[list[str]] = [[]]
+    kept_words = 0
+    added_words = 0
+    deleted_words = 0
+
+    def emit_dst_tokens(toks: list[str], tag: str | None) -> None:
+        nonlocal kept_words, added_words
+        buf: list[str] = []
+
+        def flush() -> None:
+            if not buf:
+                return
+            chunk = join_tokens_html(buf)
+            if chunk:
+                if tag == "ins":
+                    paras[-1].append(f'<ins class="diff-ins">{chunk}</ins>')
+                else:
+                    paras[-1].append(chunk)
+            buf.clear()
+
+        for tok in toks:
+            if tok == PARA_TOKEN:
+                flush()
+                if paras[-1]:
+                    paras.append([])
+            else:
+                if tag == "ins":
+                    added_words += 1
+                else:
+                    kept_words += 1
+                buf.append(tok)
+        flush()
+
+    def emit_src_deleted(toks: list[str]) -> None:
+        nonlocal deleted_words
+        clean = [t for t in toks if t != PARA_TOKEN]
+        if not clean:
+            return
+        deleted_words += len(clean)
+        chunk = join_tokens_html(clean)
+        if chunk:
+            paras[-1].append(f'<del class="diff-del">{chunk}</del>')
+
+    for tag, i1, i2, j1, j2 in opcodes:
+        if tag == "equal":
+            emit_dst_tokens(dst_toks[j1:j2], None)
+        elif tag == "delete":
+            emit_src_deleted(src_toks[i1:i2])
+        elif tag == "insert":
+            emit_dst_tokens(dst_toks[j1:j2], "ins")
+        elif tag == "replace":
+            emit_src_deleted(src_toks[i1:i2])
+            emit_dst_tokens(dst_toks[j1:j2], "ins")
+
+    rendered = [" ".join(p) for p in paras if p]
+    src_wc = sum(1 for t in src_toks if t != PARA_TOKEN)
+    dst_wc = sum(1 for t in dst_toks if t != PARA_TOKEN)
+    stats = {
+        "words": dst_wc,
+        "delta": dst_wc - src_wc,
+        "kept": kept_words,
+        "added": added_words,
+        "deleted": deleted_words,
+    }
+    return rendered, stats
 
 
 def render_html(pairs: list[dict], title: str, summary_header: str) -> str:
@@ -90,18 +270,58 @@ def render_html(pairs: list[dict], title: str, summary_header: str) -> str:
     .option-card {{ transition: border-color 120ms ease, box-shadow 120ms ease; }}
     details > summary {{ list-style: none; }}
     details > summary::-webkit-details-marker {{ display: none; }}
+
+    /* Semantic diff styling (works in light and dark themes automatically) */
+    .diff-del {{
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--muted-foreground);
+      text-decoration: line-through;
+      text-decoration-color: color-mix(in srgb, var(--error) 70%, transparent);
+      border-radius: 3px;
+      padding: 0 2px;
+    }}
+    .diff-ins {{
+      background-color: color-mix(in srgb, var(--success) 16%, transparent);
+      color: var(--foreground);
+      text-decoration: none;
+      border-radius: 3px;
+      padding: 0 2px;
+    }}
+
+    /* View-mode classes toggled on body */
+    body.mode-added .diff-del {{
+      display: none;
+    }}
+    body.mode-clean .diff-del {{
+      display: none;
+    }}
+    body.mode-clean .diff-ins {{
+      background-color: transparent;
+      padding: 0;
+    }}
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 mode-diff">
   <header class="sticky top-0 z-20 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)] px-4 sm:px-6 py-3">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-base font-semibold tracking-tight text-[var(--foreground)]">{safe_title}</h1>
         <p class="text-xs text-[var(--muted-foreground)]">
-          Separate +/&minus; tags and notes live inside each option card. Highlight text freely; pick your overall verdict below each pair.
+          Inline diffs compare each blinded option against the original. Switch view modes anytime; +/&minus; tags and notes live inside each option card.
         </p>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="Diff view mode">
+          <button type="button" data-view-mode="mode-diff" class="view-btn px-2.5 py-1 rounded font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Diff (all)
+          </button>
+          <button type="button" data-view-mode="mode-added" class="view-btn px-2.5 py-1 rounded font-medium cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            Added only
+          </button>
+          <button type="button" data-view-mode="mode-clean" class="view-btn px-2.5 py-1 rounded font-medium cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            Clean prose
+          </button>
+        </div>
         <span id="progress-pill" class="text-xs font-mono px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
           0 / {len(pairs)} rated
         </span>
@@ -113,6 +333,18 @@ def render_html(pairs: list[dict], title: str, summary_header: str) -> str:
   </header>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
+      <div class="flex flex-wrap items-center gap-3">
+        <span>Legend:</span>
+        <span><del class="diff-del">removed from original</del></span>
+        <span><ins class="diff-ins">added or rewritten</ins></span>
+        <span>unchanged text</span>
+      </div>
+      <button id="toggle-originals" type="button" class="text-xs text-[var(--link)] hover:underline cursor-pointer">
+        Collapse all originals
+      </button>
+    </div>
+
     <div id="pairs-root" class="space-y-5"></div>
 
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
@@ -130,7 +362,7 @@ def render_html(pairs: list[dict], title: str, summary_header: str) -> str:
           </button>
         </div>
       </div>
-      <textarea id="summary-out" readonly rows="11" class="w-full font-mono text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg p-3 leading-relaxed focus:outline-none"></textarea>
+      <textarea id="summary-out" readonly rows="14" class="w-full font-mono text-xs bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded-lg p-3 leading-relaxed focus:outline-none"></textarea>
       <p id="copy-status" class="text-xs text-[var(--success)] min-h-[1rem]"></p>
     </section>
   </main>
@@ -145,29 +377,30 @@ def render_html(pairs: list[dict], title: str, summary_header: str) -> str:
     const state = {{}};
     PAIRS.forEach(p => {{ state[p.id] = {{ pick: "", A: emptySide(), B: emptySide() }}; }});
 
-    function wordCount(arr) {{
-      const text = arr.join(" ").replace(/<[^>]+>/g, " ");
-      return text.trim().split(/\\s+/).filter(Boolean).length;
+    function fmtDelta(d) {{
+      if (d === 0) return "±0w";
+      return d > 0 ? `+${{d}}w` : `${{d}}w`;
     }}
 
     function renderParagraphs(arr) {{
-      return arr.map(t => `<p class="text-[14px] leading-[1.6] text-[var(--foreground)]">${{t}}</p>`).join("");
+      return arr.map(t => `<p class="text-[14px] leading-[1.65] text-[var(--foreground)]">${{t}}</p>`).join("");
     }}
 
     function renderOptionColumn(p, side) {{
+      const st = p.stats[side];
       return `
         <div data-card="${{p.id}}:${{side}}" class="option-card flex flex-col justify-between rounded-lg p-3.5 bg-[var(--content)] border border-[var(--border)] space-y-3">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-semibold uppercase tracking-wide text-[var(--foreground)]">Option ${{side}}</span>
-                <span class="text-xs font-mono text-[var(--muted-foreground)]">${{wordCount(p[side])}}w</span>
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">${{st.words}}w (${{fmtDelta(st.delta)}})</span>
               </div>
               <button type="button" data-quick-pick="${{p.id}}:${{side}}" class="text-xs px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
                 Prefer ${{side}}
               </button>
             </div>
-            <div class="space-y-2.5">${{renderParagraphs(p[side])}}</div>
+            <div class="space-y-2.5">${{renderParagraphs(p.diff[side])}}</div>
           </div>
 
           <div class="pt-2.5 border-t border-[var(--card-border)] space-y-2">
@@ -198,21 +431,22 @@ def render_html(pairs: list[dict], title: str, summary_header: str) -> str:
       const root = document.getElementById("pairs-root");
       root.innerHTML = PAIRS.map(p => `
         <article data-pair="${{p.id}}" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3.5">
-          <div class="space-y-1.5 pb-2.5 border-b border-[var(--card-border)]">
+          <div class="space-y-2 pb-2.5 border-b border-[var(--card-border)]">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
               <div class="flex flex-wrap items-baseline gap-2">
                 <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Pair ${{p.num}} · ${{p.id}}</span>
                 <h2 class="text-sm font-semibold text-[var(--foreground)]">${{p.title}}</h2>
                 <span class="text-xs text-[var(--muted-foreground)]">${{p.audience}}</span>
               </div>
-              <details class="text-xs">
-                <summary class="cursor-pointer text-[var(--link)] hover:underline select-none">Peek at original (${{wordCount(p.source)}}w)</summary>
-                <div class="mt-2 p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">
-                  ${{p.source.map(s => `<p>${{s}}</p>`).join("")}}
-                </div>
-              </details>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">Original: ${{p.source_words}}w</span>
             </div>
             ${{p.context ? `<p class="text-xs text-[var(--muted-foreground)] leading-snug"><span class="font-medium text-[var(--foreground)]">Context:</span> ${{p.context}}</p>` : ""}}
+            <details open class="orig-box text-xs">
+              <summary class="cursor-pointer text-[var(--link)] hover:underline select-none font-medium">Original excerpt (${{p.source_words}}w) — click to toggle</summary>
+              <div class="mt-2 p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+                ${{p.source.map(s => `<p>${{s}}</p>`).join("")}}
+              </div>
+            </details>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -248,7 +482,31 @@ def render_html(pairs: list[dict], title: str, summary_header: str) -> str:
       refreshAll();
     }}
 
+    function setViewMode(mode) {{
+      document.body.classList.remove("mode-diff", "mode-added", "mode-clean");
+      document.body.classList.add(mode);
+      document.querySelectorAll(".view-btn").forEach(btn => {{
+        if (btn.dataset.viewMode === mode) {{
+          btn.classList.add("bg-[var(--primary)]", "text-[var(--primary-foreground)]");
+          btn.classList.remove("text-[var(--muted-foreground)]");
+        }} else {{
+          btn.classList.remove("bg-[var(--primary)]", "text-[var(--primary-foreground)]");
+          btn.classList.add("text-[var(--muted-foreground)]");
+        }}
+      }});
+    }}
+
     function bindEvents() {{
+      document.querySelectorAll(".view-btn").forEach(btn => {{
+        btn.addEventListener("click", () => setViewMode(btn.dataset.viewMode));
+      }});
+      const toggleOrig = document.getElementById("toggle-originals");
+      let origOpen = true;
+      toggleOrig.addEventListener("click", () => {{
+        origOpen = !origOpen;
+        document.querySelectorAll(".orig-box").forEach(d => {{ d.open = origOpen; }});
+        toggleOrig.textContent = origOpen ? "Collapse all originals" : "Expand all originals";
+      }});
       document.querySelectorAll("[data-quick-pick]").forEach(btn => {{
         btn.addEventListener("click", () => {{
           const [id, side] = btn.dataset.quickPick.split(":");
@@ -416,15 +674,21 @@ def main() -> int:
         src_text = (eval_root / ev["file"]).read_text(encoding="utf-8")
         a_text = (blind_dir / f"{eid}-A.md").read_text(encoding="utf-8")
         b_text = (blind_dir / f"{eid}-B.md").read_text(encoding="utf-8")
+
+        diff_a, stats_a = build_diff_paragraphs(src_text, a_text)
+        diff_b, stats_b = build_diff_paragraphs(src_text, b_text)
+        src_words = sum(1 for t in tokenize_for_diff(src_text) if t != PARA_TOKEN)
+
         pairs.append({
             "id": eid,
             "num": idx,
             "title": title,
             "audience": ev.get("audience", ""),
             "context": html.escape(ev.get("context", "")),
-            "source": split_paragraphs(src_text),
-            "A": split_paragraphs(a_text),
-            "B": split_paragraphs(b_text),
+            "source": split_paragraphs_html(src_text),
+            "source_words": src_words,
+            "diff": {"A": diff_a, "B": diff_b},
+            "stats": {"A": stats_a, "B": stats_b},
         })
 
     out_path = Path(args.out)

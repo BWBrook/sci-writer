@@ -1,0 +1,134 @@
+{
+  "skill_name": "sci-edit",
+  "version": "micro-eval-pack-iter4",
+  "evals": [
+    {
+      "id": "m11",
+      "name": "species-richness-rmse",
+      "mode": "rescue",
+      "audience": "semi-specialist ecology journal (Results)",
+      "context": "Comparing a cross-inventory gradient-boosted richness model (full EcoStack) against the classical ACE estimator on held-out Ecological Register biological inventories, measuring RMSE with both inventory and source-reference bootstrap intervals.",
+      "file": "micro-iter4/m11-species-richness-rmse.md",
+      "prompt": "Rescue this Results excerpt from an AI-written quantitative ecology paper so the main accuracy gain, remaining absolute error, and reference-absent robustness come through cleanly without reading like a spreadsheet. Preserve `@fig-high-effort`, `Table S1`, and all scope bounds.",
+      "must_preserve_tokens": ["@fig-high-effort", "Table S1"],
+      "tier1_assertions": [
+        "Preserves the 18.9% RMSE reduction (14.43 vs 17.79 species across 268 inventories, intervals clearly below zero) alongside substantial remaining absolute error relative to the 19-species median endpoint",
+        "Preserves the stricter 126 reference-absent subset result (14.45 vs 18.59 species, intervals below zero) and the scope limit (internal Register robustness, not external programme validation)",
+        "Cuts redundant parallel numbers / spreadsheet recital meaningfully (source has 18 numerals) while keeping crisp active prose",
+        "Preserves @fig-high-effort and Table S1 without inventing values or altering claim strength"
+      ]
+    },
+    {
+      "id": "m12",
+      "name": "insurance-onset",
+      "mode": "rescue",
+      "audience": "semi-specialist ecology journal (Results)",
+      "context": "Testing a second-order analytical prediction (R = c * SD^2) for how quickly shared-environment buffering erodes as environmental innovation SD increases across 27 Ricker competition parameter settings.",
+      "file": "micro-iter4/m12-insurance-onset.md",
+      "prompt": "Rescue this Results paragraph from an AI-written theoretical ecology paper so it opens with the scientific validation result rather than administrative eligibility counts. Preserve `$c$`, `(Fig. 3C; Supporting information)`, and the large-ratio breakdown.",
+      "must_preserve_tokens": ["Fig. 3C", "Supporting information"],
+      "tier1_assertions": [
+        "Leads with the scientific result (the second-order calculation accurately predicted the onset of lost buffering across all 23 eligible small-fluctuation settings, including 22 new combinations) rather than administrative eligibility counts",
+        "Preserves the tight accuracy at SD 0.1 (0.965–1.015x across c = 0.52–7.14) and near-fourfold scaling (3.50–3.98x) when SD doubles",
+        "Preserves that the approximation over-predicts once ratios grow larger (0.414 vs simulated 0.320 at SD 0.5)",
+        "Preserves $c$, Fig. 3C, and Supporting information cleanly without AI tics or semicolons"
+      ]
+    },
+    {
+      "id": "m13",
+      "name": "insurance-discussion",
+      "mode": "rescue",
+      "audience": "semi-specialist ecology journal (Discussion)",
+      "context": "Discussion section of a stochastic Ricker competition study showing that perfectly balanced communities can still be destabilised by shared environmental fluctuations even while opposing responses outperform aligned responses.",
+      "file": "micro-iter4/m13-insurance-discussion.md",
+      "prompt": "Rescue this Discussion paragraph from an AI-written ecology paper to cut the repetition and clarify the distinction between response direction, shared exposure, and covariance metrics. Preserve all three citations and British spelling.",
+      "must_preserve_tokens": ["@houlahan2007CompensatoryDynamicsAre", "@loreau2008SpeciesSynchronyIts", "@loreau2013BiodiversityEcosystemStability"],
+      "tier1_assertions": [
+        "Removes the back-to-back repetition of 'negative covariance does not establish...' while keeping the distinction between response direction and environmental correlation sharp",
+        "Preserves that natural communities usually covary positively (Houlahan et al.) and that negative covariance persists during reversals without proving shared exposure stabilises the community",
+        "Preserves that covariance-based synchrony metrics describe accounting rather than isolating underlying process (Loreau & de Mazancourt citations)",
+        "Preserves all three citation keys and British spelling ('stabilises'/'stabilise') with crisp, non-wordy prose"
+      ]
+    },
+    {
+      "id": "m14",
+      "name": "eprp-nsb",
+      "mode": "rescue",
+      "audience": "semi-specialist palaeobiology journal (Results)",
+      "context": "Audit of shared palaeobiology databases; this paragraph checks whether stored sample ages in the Neptune Sandbox Berlin (NSB) marine microfossil database (@renaudie2020NsbNeptuneSandbox) match ages recomputed from its own drill-hole depth-age tie points.",
+      "file": "micro-iter4/m14-eprp-nsb.md",
+      "prompt": "Rescue this Results paragraph from an AI-written palaeobiology audit so it leads with the core finding in direct, active voice and stays concise. Preserve `[@renaudie2020NsbNeptuneSandbox]` and `(Fig. 2D)`.",
+      "must_preserve_tokens": ["@renaudie2020NsbNeptuneSandbox", "Fig. 2D"],
+      "tier1_assertions": [
+        "Leads cleanly with the discrepancy finding or active recomputation check rather than an inventory opener",
+        "Preserves all key counts (61,862 total records; 4,111 of 56,387 comparable samples across 56 holes differing by >0.01 Myr; switching to last tie-point age removes only 8 differences)",
+        "Preserves the practical implication (stored vs recomputed ages give different numbers) and exact interpolation rule (linear interpolation, first age at shared depth)",
+        "Preserves [@renaudie2020NsbNeptuneSandbox] and Fig. 2D cleanly in active voice without inflating word count"
+      ]
+    },
+    {
+      "id": "m15",
+      "name": "silurian-inventories",
+      "mode": "rescue",
+      "audience": "semi-specialist palaeobiology journal (Results)",
+      "context": "Testing whether vascular-plant fossil discoveries stayed roughly steady from the oldest find (A) through the late Silurian (Gorstian-Pridoli) into the Early Devonian across four differently assembled fossil inventories.",
+      "file": "micro-iter4/m15-silurian-inventories.md",
+      "prompt": "Rescue this dense Results paragraph from an AI-written palaeobiology paper so the contrast across fossil inventories and the post-hoc caveat read cleanly without a pile of p-values. Preserve `electronic supplementary material, S5.12 and table S20` and `(*d*)–(*f*)`.",
+      "must_preserve_tokens": ["S5.12", "S20"],
+      "tier1_assertions": [
+        "Preserves that only the database-backed inventory with restored Early Devonian collections rejects steady finding in the late Silurian (5–7 of 59 finds vs 12.6 expected; lower-tail p = 0.0076–0.047), whereas the other three inventories admit counts compatible with steady finding",
+        "Preserves both qualifications: the two-sided test retains steady finding at 7 finds, and the interval was chosen after seeing the ages",
+        "Preserves the upper exponential rise benchmarks (~34-fold / 33.9-fold by locality and age; ~18-fold by region-stage cell)",
+        "Cuts p-value clutter cleanly and preserves references to S5.12 and table S20 without altering statistical strength"
+      ]
+    },
+    {
+      "id": "m16",
+      "name": "dsdm-limitations",
+      "mode": "rescue",
+      "audience": "semi-specialist ecology journal (Discussion / Limitations)",
+      "context": "Limitations passage of a Discussion showing that multi-species neural pretraining improved species distribution models within training regions but gave no average gain when transferred to withheld Australian bird regions.",
+      "file": "micro-iter4/m16-dsdm-limitations.md",
+      "prompt": "Rescue this 10-bullet AI Limitations list into concise, thematically grouped Discussion prose without dropping any distinct scientific limitation. Preserve all three citations and British spelling.",
+      "must_preserve_tokens": ["@deneu2021", "@cawley2010", "@kumar2022"],
+      "tier1_assertions": [
+        "Replaces the 10-bullet list with smooth, thematically grouped connected paragraphs (no bullet list or First/Second enumeration)",
+        "Preserves all three limitation themes: inputs/architecture (tabular summaries vs imagery, inherited architecture, pool size confounding records & species); design/inference (shared geography/taxa, post-hoc diagnostics, mainland-to-Tasmania near chance so birds carry transfer, inseparable niche/recording/optimisation causes); and observation/metric bounds (non-ecological absences, recording-richness confounding, non-comparable absolute AUCs)",
+        "Preserves [@deneu2021], [@cawley2010], [@kumar2022] and British spelling ('optimisation')",
+        "Stays concise (does not bloat well beyond the 133-word source)"
+      ]
+    },
+    {
+      "id": "m17",
+      "name": "transit-brief-results",
+      "mode": "rescue",
+      "audience": "broad interested lay reader (two-page plain-language brief)",
+      "context": "What the results show section of a two-page plain-language brief auditing ExoClock's predicted exoplanet transit times against later NASA TESS observations (151 planets; HR 858 b was the one major 6-hour miss).",
+      "file": "micro-iter4/m17-transit-brief-results.md",
+      "prompt": "Rescue this 'What the results show' excerpt from a two-page plain-language brief into tight, connected, active-voice prose for an interested non-specialist. Drop the bold-lead-in blocks and raw ledger claim IDs while keeping every finding and caveat honest.",
+      "must_preserve_tokens": ["HR 858 b"],
+      "tier1_assertions": [
+        "Drops bold-lead-in blocks and raw claim IDs (C062, C052, C063, C043, C046) in favour of clear, connected, active-voice prose",
+        "Preserves that 2022 forecasts stayed within 37 minutes for all 128 measurable planets up to four years later (and that this covers measurable transits only, not a whole-catalogue guarantee)",
+        "Preserves that combined 95% ranges achieved ~91% coverage depending on both uncertainty descriptions and acceptance rules (not proving catalogue uncertainty alone is too small)",
+        "Preserves that ~1.7x range widening gave an inconclusive score change (allowing substantial benefit or harm), improved only 40 of 151 planets, relied mostly on HR 858 b, and still missed HR 858 b's transits"
+      ]
+    },
+    {
+      "id": "m18",
+      "name": "transit-brief-limits",
+      "mode": "rescue",
+      "audience": "broad interested lay reader (two-page plain-language brief)",
+      "context": "What we can and cannot say limitations section of the two-page plain-language brief auditing ExoClock exoplanet transit forecasts against NASA TESS observations.",
+      "file": "micro-iter4/m18-transit-brief-limits.md",
+      "prompt": "Rescue this 5-bullet 'What we can and cannot say' excerpt from a two-page plain-language brief into concise, connected, active-voice prose without losing any material scientific limit. Drop raw claim IDs and avoid ending on administrative housekeeping.",
+      "must_preserve_tokens": ["TESS"],
+      "tier1_assertions": [
+        "Drops the bold-header bullets and raw claim IDs (C046, C044, C045) in favour of crisp, connected, active-voice prose",
+        "Preserves all four substantive limits: one locked test of one edition/season with one major failure; scoring requires measurable transits (70% overall, 92% when TESS was observing, so big misses can go unmeasured); extra checks reused the same TESS light curves without new observations or pixel checks; multi-planet subset too small to inform",
+        "Removes or cleanly subordinates the administrative output-path rerun note rather than ending the brief's limitations on it",
+        "Stays concise (comparable to or shorter than the 112-word source) with zero RLHF-sweet hype"
+      ]
+    }
+  ]
+}

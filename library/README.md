@@ -57,6 +57,7 @@ of the original method, which is not committed because its metadata names a thir
 | `FonaTech_Academic_Writing_Skills` | github.com/FonaTech/Academic_Writing_Skills | `086d3a5` | MIT |
 | `K-Dense-AI_scientific-writing/SKILL.md` | github.com/K-Dense-AI/scientific-agent-skills, `skills/scientific-writing/SKILL.md`, fetched 19 November 2026 | main | MIT |
 | `labarba_sciwrite` | github.com/labarba/sciwrite (Lorena A. Barba, Pass 6 by Kyle Niemeyer; v1.0.0) | `5b2ef3b` | CC BY 4.0 (skill/docs/evals), BSD 3-Clause (tools) |
+| `gulucaptain_best_paper_writing_skill` | github.com/gulucaptain/best-paper-writing-skill (v1.2; base workflow adapted from Master-cai / Peng Sida) | `f10ba78` | CC BY 4.0 (skill/references/scripts), MIT (base skill); quoted paper excerpts remain authors' copyright |
 
 ## Other files
 

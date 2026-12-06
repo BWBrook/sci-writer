@@ -19,11 +19,12 @@ subject here.
 - [`docs/decisions.md`](docs/decisions.md): what has been decided, and by whom.
 - [`docs/process.md`](docs/process.md): the process proposed here: who writes, in what stages, with
   what checks.
-- [`skill/sci-edit/`](skill/sci-edit/): editorial review and AI-draft rescue skill (v0.1, under
-  snippet-based evaluation; designed to complement `BWBrook/research-advisor`).
-- [`evals/sci-edit/`](evals/sci-edit/): 8-snippet evaluation pack (5 real AI-accreted excerpts from
-  public `BWBrook` repositories, 2 planted-error review fixtures, and 1 clean control) with
-  deterministic Tier 1 checks.
+- [`skill/sci-edit/`](skill/sci-edit/): editorial review and AI-draft rescue skill (currently v0.4,
+  hill-climbed through blind human and cross-lab evaluation; designed to complement
+  `BWBrook/research-advisor`).
+- [`evals/sci-edit/`](evals/sci-edit/): snippet evaluation packs (Iteration 1 review + rescue
+  baseline, plus Iterations 2–4 single-paragraph micro-eval packs `m01–m18` harvested from public
+  `BWBrook` repositories), deterministic Tier 1 checks, and a blinded diff-highlighted HTML scorer.
 - [`skill/sci-writer/`](skill/sci-writer/): earlier omnibus process skill (draft 0.3, kept as
   reference while the two-skill `sci-edit` / `sci-draft` split is developed).
 - [`examples/rc-dates/`](examples/rc-dates/): the first test, composing an article afresh against
@@ -53,12 +54,13 @@ writers were Astra, Terra (`gpt-6.1-terra`), Claude Opus 5.5, Claude Fable 5.2 a
 readers were Sol and Carbon (`gemini-4-carbon-high`); Sol ran the truth and coverage checks; Fable
 designed and ran the test and wrote it up. Fable ran and scored the cold reads in
 `examples/silurian-brief/cold-reads/` on 19 November 2026; the readers were Sol (OpenAI
-`gpt-6.2-sol`) and Gemini (Google, through `agy` 1.5.12). On 29 November 2026 Google Gemini 4 Neon
-(Antigravity) reviewed `labarba/sciwrite`, designed the two-skill `sci-edit` / `sci-draft` split to
-complement `BWBrook/research-advisor`, harvested the public-repository snippet pack in
-`evals/sci-edit/`, drafted `skill/sci-edit/` v0.1, and ran Iteration 1 baseline-vs-v0.1 subagent
-evaluations; OpenAI Codex (`gpt-6.2-sol`, via `codex-delegate`) ran the blinded cross-lab Tier 1
-fidelity and assertion audit.
+`gpt-6.2-sol`) and Gemini (Google, through `agy` 1.5.12). On 29 November–6 December 2026 Google Gemini 4 Neon
+(Antigravity) reviewed `labarba/sciwrite` and `gulucaptain/best-paper-writing-skill`, designed the
+two-skill `sci-edit` / `sci-draft` split to complement `BWBrook/research-advisor`, harvested the
+public-repository snippet packs in `evals/sci-edit/` (`01–08` and `m01–m18`), iterated
+`skill/sci-edit/` from v0.1 through v0.4 with isolated Gemini 4 Neon subagents, and built the
+blinded diff-highlighted HTML scorer; OpenAI Codex (`gpt-6.2-sol`, via `codex-delegate`) ran the
+blinded cross-lab Tier 1 fidelity and assertion audits across Iterations 1–4.
 
 ## Citation
 

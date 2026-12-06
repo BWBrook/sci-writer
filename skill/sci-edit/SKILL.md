@@ -12,7 +12,7 @@ description: >
   sci-draft), or changing scientific claims.
 license: CC-BY-SA-4.0
 metadata:
-  version: "0.3.0-dev"
+  version: "0.4.0-dev"
   repository: https://github.com/BWBrook/sci-writer
   attribution: >
     Review passes, Gotchas, and abstract move-tagging adapted from
@@ -50,12 +50,13 @@ Apply these in every mode without exception:
 
 - **Never change claim strength, direction, or exclusivity.** Do not turn
   "is associated with" into "causes", a null/inconclusive result ("intervals
-  spanned zero") into "no effect" or "equal", a within-region result into a
-  new-region transfer, or a comparison of two tested endpoints into an
-  unsupported exclusivity claim (`only`, `never`, `solely`). In `review` mode,
-  flag overclaims (`prove`, `optimal`, `controls` without causal evidence)
-  under untagged **Content notes** with a measured option—never silently weaken
-  or strengthen them.
+  spanned zero") into "no effect" or "equal", a small non-zero difference into
+  unqualified "matched" (use "virtually matched" or "essentially no
+  difference"), a within-region result into a new-region transfer, or a
+  comparison of two tested endpoints into an unsupported exclusivity claim
+  (`only`, `never`, `solely`). In `review` mode, flag overclaims (`prove`,
+  `optimal`, `controls` without causal evidence) under untagged **Content
+  notes** with a measured option—never silently weaken or strengthen them.
 - **Never invent facts, numbers, figures, or citations.** If a required element
   is missing (such as an unstated main result in an abstract), flag it and use
   a placeholder like `[main result]` rather than fabricating content.
