@@ -1,142 +1,144 @@
-# Editorial review passes (`review` and `targeted` modes)
+# Editorial Review Passes (`review` mode)
 
-Read this file in `review` and `targeted` modes. Adapted from `labarba/sciwrite`
-(Lorena A. Barba, CC BY 4.0, from Kristin Sainani's *Writing in the Sciences*),
-extended with AI-prose cluster checks from `BWBrook/sci-writer`.
-
-Do not alter scientific content or rewrite silently. Return a concise,
-actionable editorial report.
+Read this file in `review` mode (and targeted checks). Adapted from
+`labarba/sciwrite` (Lorena A. Barba, CC BY 4.0, from Kristin Sainani's *Writing
+in the Sciences*), extended with AI-draft structural checks from
+`BWBrook/sci-writer`. Never alter scientific content or edit files silently;
+follow all Gotchas in [SKILL.md](../SKILL.md).
 
 ## The Five Body Passes (plus Pass 6 for abstracts)
 
 Run Passes 1–5 sequentially; if an abstract is present, read
-[abstract-review.md](abstract-review.md) and run Pass 6 last. In `targeted`
-mode, report **only** the requested pass(es).
+[abstract-review.md](abstract-review.md) and run Pass 6 last. On targeted
+requests, run **only** the requested pass(es).
 
 ### Pass 1: Clutter and dead weight
-Flag and propose concise fixes for:
-- **Dead-weight phrases:** `In order to` → `To`; `Due to the fact that` →
-  `Because`; `A majority of` → `Most`; `A number of` → `Several`/`Many`; `In
-  the event that` → `If`; `On the basis of` → `Based on`; `At the present
-  time` → `Now`/`Currently`; `It is worth/important/interesting noting that` →
-  delete; `As it is well known` → delete and add a citation.
-- **Redundancies:** `successful solutions` → `solutions`; `completely
-  eliminate` → `eliminate`; `future plans` → `plans`.
-- **Empty openers:** `There are several studies that have shown` → `Several
-  studies show`; `It is X that controls Y` → `X controls Y`.
-- **Avoidable negatives:** `did not consider` → `overlooked`/`ignored`; `not
-  important` → `minor`/`unimportant`. Keep `not` when negation is the point or
-  a positive word would overstate a null result.
+- **Dead-weight phrases:** `In order to` -> `To`; `Due to the fact that` ->
+  `Because`; `A majority of` -> `Most`; `In the event that` -> `If`; `On the
+  basis of` -> `Based on`; `At the present time` -> `Now`; `It is
+  worth/important noting that` -> delete; `As it is well known` -> delete (or
+  flag `[citation needed]` if backing is needed).
+- **Redundancies and empty openers:** `completely eliminate` -> `eliminate`;
+  `future plans` -> `plans`; `There are several studies that have shown` ->
+  `Several studies show`; `It is X that controls Y` -> `X controls Y`.
+- **Wordy negatives (only when meaning stays identical):** `did not have` ->
+  `lacked`; `not possible` -> `impossible`. Never use a substitute that imputes
+  intent, fault, or a stronger claim (do not turn `did not consider` into
+  `ignored` or `overlooked`).
 
 ### Pass 2: Voice and verbs
-- **Actor-hiding passives:** Flag passives that obscure who did what (`It was
-  found that`, `An analysis was performed`, `It was concluded that`). Convert
-  to direct active voice (`We analysed...`, or start directly with the finding).
-- **Acceptable passives (do NOT flag as errors):** Methods steps where the
-  actor is irrelevant (`Cameras were mounted 40 cm above the ground`, `Blood
-  samples were collected after fasting`), established background knowledge, or
-  deliberate topic-first emphasis.
-- **Smothered verbs (nominalisations):** `performed an analysis of` →
-  `analysed`; `provides a review of` → `reviews`; `made a comparison of` →
-  `compared`; `achieved a reduction in` → `reduced`. Leave established
-  technical nouns alone (`recrystallisation`, `polymerisation`, `occupancy`).
+- **Actor-hiding passives:** Flag passives that obscure who acted (`It was
+  found that`, `An analysis was performed`). Convert to active voice (`We
+  analysed...` for author actions, or phenomenon/model as subject of findings).
+- **Acceptable passives (do NOT flag):** Routine Methods steps where the actor
+  is irrelevant (`Cameras were mounted 40 cm above the ground`), background
+  knowledge, or deliberate topic-first emphasis.
+- **Smothered verbs:** `performed an analysis of` -> `analysed`; `made a
+  comparison of` -> `compared`; `achieved a reduction in` -> `reduced`. Leave
+  established technical nouns alone (`recrystallisation`, `occupancy`).
 
-### Pass 3: Sentence, paragraph, and section architecture
-- **Buried predicates:** Subject separated from its main verb by more than ~12
-  words. Restructure so subject and verb sit close together (`MAJOR`).
-- **Overloaded sentences:** Three or more ideas chained with `and`, `but`,
-  `whereas`, `which`, or long semicolons so the main point gets lost (`MAJOR`).
-- **Dangling/misplaced modifiers:** Opening participial phrase mismatched to
-  the following subject (`Using a model, the flow was solved` → `Using a model,
-  we solved the flow`; `MAJOR` when misleading).
-- **Vague `this`/`these`:** Bare `This shows...` without its noun (`MINOR`).
-- **Paragraph craft:** Check for one clear job per paragraph, a topic sentence
-  in Intro/Discussion, logical links between sentences, and accurate
-  transitions (`However` must mark a real contrast).
-- **AI-prose clusters (flag only when clustered or intrusive):** stacked
-  `not X, but Y` / `rather than` antitheses, announce-then-explain colons
-  (`"X shows why Y is so narrow:"`), aphoristic closers, generic importance
-  inflation (`crucial`, `pivotal`, `genuinely`, `underscore`, `robust`,
-  `landscape`), bold-header lists in prose, semicolon-spliced long sentences,
-  or numeral avalanches that hide the pattern in Results.
-- **Section roles:**
-  - *Introduction:* Funnel from known → explicit gap (`MAJOR` if missing) →
-    what this paper does (`MAJOR` if missing).
-  - *Methods:* Chronological and reproducible; past tense; flag Results or
-    interpretation that crept in.
-  - *Results:* Lead with the finding, not the figure (`Figure 3 shows...` →
-    state the finding and put `(Fig. 3)` in parentheses). Flag interpretation
-    or literature comparisons that belong in Discussion (`MINOR`, or `MAJOR` if
-    stated as a finding). Do not repeat every table value in prose.
-  - *Discussion:* Open with the main answer (`MAJOR` if it opens by restating
-    methods), compare with prior work, include limitations (`MAJOR` if absent
-    in a full Discussion), and end with the take-home point. Flag overclaims
-    (`prove`, `optimal`, `all`, `controls` without causal design) under
-    **Content notes**, never as silent claim-weakening edits.
+### Pass 3: Architecture, AI-draft structure, and section roles
+- **Buried predicates:** Flag when a long intervening phrase (~16–18+ words or
+  tangled nesting) genuinely obscures subject-verb linkage (`MAJOR`; skip clear
+  taxonomic or mathematical subjects).
+- **Overloaded sentences and misplaced modifiers:** Flag sentences chaining
+  three or more clauses so the main point gets lost, or opening modifiers
+  mismatched to the subject (`MAJOR` when misleading). Flag bare `This`/`These`
+  without a noun (`MINOR`).
+- **Comprehension order:** Flag unfamiliar terms used before definition
+  (`MAJOR`) and study quantities cited before introduction (`MAJOR`).
+- **AI-draft structural defects (when clustered or intrusive):** Defensive
+  caveat accretion in every sentence, equal weight across sub-results, or
+  analysis order displacing argument order (recommend a fresh redraft when a
+  whole section fails structurally); spreadsheet numeral avalanches in Results;
+  and rhetorical clusters (stacked `not X, but Y` pivots, announce-then-explain
+  colons, aphoristic closers, generic importance inflation or hollow metaphor
+  used as padding, bold-lead-in lists in prose, semicolon-spliced long
+  sentences). Never flag single technical terms (`robust`, `landscape`,
+  `hump-shaped`, or a study's defined term).
+- **Section roles (adapt to venue; never fault an excerpt for missing
+  whole-paper sections):**
+  - *Introduction:* Known -> explicit gap (`MAJOR` if absent in a full Intro)
+    -> what this study does (`MAJOR` if absent).
+  - *Methods:* Chronological, reproducible, past tense; flag creeping Results
+    or interpretation.
+  - *Results:* Lead with the finding, not `"Figure 3 shows..."` (use `(Fig. 3)`
+    in parentheses); avoid reading tables aloud. Flag Discussion-level
+    literature comparisons (`MINOR`, or `MAJOR` if stated as a finding), except
+    in combined `Results and Discussion`, Methods-at-end venues, or
+    present-tense theory/simulation papers.
+  - *Discussion:* Open with the main answer (`MAJOR` if opening with methods),
+    compare prior work, include limitations (`MAJOR` if absent in a full
+    Discussion), and close on the take-home.
+  - *Two-page brief:* Check two-page budget, main-finding opening, absence of
+    unexplained jargon or raw `(C01)` prose clutter, concrete anchors, and
+    honest scope/limits.
+  - Flag overclaims (`prove`, `optimal`, `controls` without causal design)
+    under **Content notes**, never as silent claim-weakening edits.
 
 ### Pass 4: Terminology consistency ("Banana Rule") and acronyms
-- **One name per thing:** Check key group names, treatments, and variables
-  across Abstract, Methods, Results, Discussion, tables, and captions. Flag
-  synonym substitutions (`closed-canopy sites` renamed `denser forest plots`)
-  as `MAJOR` or `CRITICAL` when they imply a different category.
-- **Acronym austerity:** Flag undefined acronyms (`MAJOR`) and convenience-only
-  non-standard acronyms. Permit acronyms standard to the target readership, and
-  check that acronyms are defined at first use in both the Abstract and body.
+- **One name per thing:** Check groups, treatments, and variables across
+  Abstract, body, tables, and captions. Flag synonym drift (`MAJOR`, or
+  `CRITICAL` when categories blur).
+- **Private shorthand vs domain terms:** Flag opaque undefined internal labels
+  (`MAJOR`); leave field vocabulary and defined canonical study terms alone.
+- **Acronyms:** Flag undefined acronyms (`MAJOR`) and one-off convenience
+  acronyms. Verify first-use definitions in both Abstract and body.
 
 ### Pass 5: Numbers and citations
-- **Internal numerical consistency:** Check sample sizes (`N`), counts,
-  percentages (`19/24 = 79%`, not `75%`), and values across Abstract, text, and
-  tables. Any mismatch is `CRITICAL`. Check figure-vs-table agreement only when
-  figure graphics or data are provided; otherwise note it was skipped.
-- **Secondary-source ("Telephone Game") audit:** Flag specific statistics
-  presented as fact but cited only to a review or textbook; recommend verifying
-  the primary source (`MAJOR`).
+- **Internal consistency:** Check `N`, counts, percentages (`19/24 = 79%`, not
+  `75%`), and values across Abstract, text, and tables. Verify first that two
+  counts cover the **same population, subset, unit, and rounding** (`48
+  deployed`, `46 analysed` is valid). Flag verified clashes as `CRITICAL` and
+  propose the verified fix with arithmetic shown. Note figure checks as skipped
+  unless graphics/data are supplied.
+- **Secondary citations ("Telephone Game"):** Flag specific statistics cited
+  only to a work identifiable as a review or textbook from the text or
+  bibliography (`MAJOR`); never guess source type from bare `[@key]` tokens.
 
 ## Noise control and report format
 
-Ten high-value findings beat forty pedantic nits. Follow these rules:
-
-- **Group repeated issues:** Report recurring patterns once with the count, 2–3
-  clear examples with revisions, and remaining locations.
-- **Severity tags:**
-  - `CRITICAL`: actively misleads (wrong number/percentage, sample-size clash,
-    category-confusing term drift, missing main result in an abstract).
-  - `MAJOR`: materially impairs clarity (buried predicate, undefined acronym,
-    actor-hiding passive, missing section move, dense clutter/overloaded
-    sentence).
-  - `MINOR`: worth tightening, does not impede understanding.
-- **Show `CRITICAL` and `MAJOR` in full:** location, exact original quote,
-  concrete revision (preserving citations, math, and spelling variety), and one
-  sentence on why.
-- **Collapse all `MINOR` findings** into a compact `### Minor edits` list
-  (`location: original → revision`, no rationale).
-- **Keep substance off the severity scale:** Place substantive or overclaim
-  questions under untagged `### Content notes` (at most three).
-- **Omit clean passes:** Skip pass headings with nothing to report and state in
-  the Summary which passes were clean.
-- **Clean control restraint:** If a passage is already clear and accurate, say
-  so explicitly in the Summary, report zero `CRITICAL`/`MAJOR` findings, and
-  keep optional `MINOR` tweaks to at most 2–3.
-
-### Report skeleton
+Ten high-value findings beat forty nits:
+- **Group repeats** once with count, 2–3 examples, and remaining locations.
+- **Severity:** `CRITICAL` actively misleads (verified numerical clash on same
+  population, category-blurring term drift, missing main result in abstract);
+  `MAJOR` materially impairs clarity (buried predicate, undefined term/acronym/
+  quantity, actor-hiding passive, missing core section move, dense AI clutter);
+  `MINOR` tightens without changing comprehension.
+- **Scale on long drafts:** Show all `CRITICAL` items in full. For `MAJOR`,
+  show full blocks on short pieces and cap full blocks at 3–5 representative
+  examples per pass on full manuscripts (listing remaining locations compactly).
+- **Collapse `MINOR` items** into one-liners under `### Minor edits`.
+- **Keep substance off the severity scale:** List substantive queries and
+  overclaims under untagged `### Content notes` ordered by consequence. Never
+  silently drop a genuine overclaim; if truncating low-priority queries on a
+  long paper, state how many remain.
+- **Clean prose restraint:** Omit clean pass headings (list them in Summary).
+  On already-clean text, state so plainly, report zero `CRITICAL`/`MAJOR`, and
+  at most 2–3 optional `MINOR` tweaks.
 
 ```markdown
 ## Writing Quality Review: [Document or Section]
 
 ### Summary
-[2–3 sentences: overall clarity, main issues or clean passes.]
+[2–3 sentences: clarity, main issues, clean passes, skipped checks.]
 
-### Pass N: [Name] — [K issues]
-**[CRITICAL|MAJOR] [Short label]** ([Section, location])
+### Pass N: [Name] ([K issues])
+**[CRITICAL]** [Short label] ([Section, location])
+- Original: "..."
+- Revision: "..."
+- Why: [One sentence.]
+
+**[MAJOR]** [Short label] ([Section, location])
 - Original: "..."
 - Revision: "..."
 - Why: [One sentence.]
 
 ### Minor edits
-- [Location]: "original" → "revision"
+- [Location]: "original" -> "revision"
 
 ### Content notes
-- [Optional, untagged, ≤ 3 substantive/overclaim notes with options.]
+- [Untagged substantive or overclaim queries with measured options.]
 
 ### Top Priority Revisions
 1. ...

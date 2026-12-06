@@ -19,9 +19,9 @@ subject here.
 - [`docs/decisions.md`](docs/decisions.md): what has been decided, and by whom.
 - [`docs/process.md`](docs/process.md): the process proposed here: who writes, in what stages, with
   what checks.
-- [`skill/sci-edit/`](skill/sci-edit/): editorial review and AI-draft rescue skill (currently v0.4,
-  hill-climbed through blind human and cross-lab evaluation; designed to complement
-  `BWBrook/research-advisor`).
+- [`skill/sci-edit/`](skill/sci-edit/): editorial review and AI-draft rescue skill (currently
+  v0.5.0-rc, after four blind snippet iterations and an eight-model cross-lab external review;
+  includes bundled `scripts/diff_invariants.py` and complements `BWBrook/research-advisor`).
 - [`evals/sci-edit/`](evals/sci-edit/): snippet evaluation packs (Iteration 1 review + rescue
   baseline, plus Iterations 2–4 single-paragraph micro-eval packs `m01–m18` harvested from public
   `BWBrook` repositories), deterministic Tier 1 checks, and a blinded diff-highlighted HTML scorer.
@@ -60,7 +60,12 @@ two-skill `sci-edit` / `sci-draft` split to complement `BWBrook/research-advisor
 public-repository snippet packs in `evals/sci-edit/` (`01–08` and `m01–m18`), iterated
 `skill/sci-edit/` from v0.1 through v0.4 with isolated Gemini 4 Neon subagents, and built the
 blinded diff-highlighted HTML scorer; OpenAI Codex (`gpt-6.2-sol`, via `codex-delegate`) ran the
-blinded cross-lab Tier 1 fidelity and assertion audits across Iterations 1–4.
+blinded cross-lab Tier 1 fidelity and assertion audits across Iterations 1–4. On 6 December 2026
+eight models across three labs independently reviewed `sci-edit` v0.4 — Claude Fable 5.2, Claude
+Opus 5.5 (with a live two-section Codex `gpt-6.2-sol` stress test), Claude Sonnet 5.5, OpenAI
+Codex Astra (`gpt-6.2-astra`), Sol (`gpt-6.2-sol`), Terra (`gpt-6.1-terra`), Gemini 4 Carbon, and
+Gemini 4 Hydrogen — and Gemini 4 Neon adjudicated their reviews (`evals/sci-edit/results/external-review-synthesis.md`)
+into `skill/sci-edit/` v0.5.0-rc.
 
 ## Citation
 

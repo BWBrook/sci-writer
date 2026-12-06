@@ -101,6 +101,34 @@ Confirmed from Barry's blind reading of seven fresh diff-highlighted pairs (`m12
   Argon) using the common prompt in `evals/sci-edit/external-review-prompt.md`, with Neon
   adjudicating the feedback before freezing `sci-edit` v1.0.
 
+## 2026-12-06: eight-model cross-lab external review adjudicated into `sci-edit` v0.5.0-rc (Barry & Neon)
+
+Barry commissioned eight independent read-only reviews of `sci-edit` v0.4 across three labs
+(Claude Fable 5.2, Claude Opus 5.5, Claude Sonnet 5.5, OpenAI Codex Astra/Sol/Terra, Gemini 4
+Carbon and Hydrogen; Hydrogen replaced deprecated Argon, and Sonnet was added) and gave Neon
+editorial authority to filter, select, reject and integrate them
+(`evals/sci-edit/results/external-review-synthesis.md`).
+
+- **Adopted into `v0.5.0-rc`:** Repaired both worked examples in `ai-rescue.md` (Example B had
+  fabricated facts; Example A had dropped CIs and laundered `Table S2`); simplified routing to two
+  deliverables (`review` and `edit` with `rescue` / `line-edit` intensities) plus a scope modifier;
+  made editing section-aware (Methods exempt from numeral trimming and forest-first, Limitations
+  rankings preserved, redraft escalation added); added a lightweight whole-document map and
+  standardised `### Change record`; replaced *Nature*-only abstract `CRITICAL` inflation with a
+  venue/structured-abstract-aware rubric; added AI-draft structural checks and population-matched
+  Pass 5 checks to `review-passes.md`; protected `[value]{.Cxx}` bindings, Quarto cross-refs, and
+  domain terms; deleted broken local scanner paths and bundled a zero-dependency
+  `skill/sci-edit/scripts/diff_invariants.py`.
+- **Rejected or deferred:** Kept Barry's confirmed point-first / one-primary-metric / connected-prose
+  defaults for Results, Discussion and briefs (scoped with Methods/ranked-list exemptions rather
+  than deleted); kept `### Change record` proportional to edit scope rather than mandatory redline
+  tables on single paragraphs; declined adding a trailing-participial rule (Opus showed `v0.4`'s ~8%
+  rate already matches award-paper medians); deferred out-of-repo edits to `research-advisor` and
+  `living-paper`.
+- **Verified before `v1.0.0`:** Re-running Opus's exact two-section Codex `gpt-6.2-sol` stress test
+  fixed all five `v0.4` whole-section regressions on the first pass, and `review`-mode checks
+  confirmed zero `CRITICAL` inflation on `07` and a held-out CONSORT-style structured abstract.
+
 ## 2026-11-19: hypotheses to test, in Barry's words (Barry)
 
 These are Barry's views with his own qualifications kept. They direct the first test and are not

@@ -1,131 +1,101 @@
-# Rescuing AI-authored scientific prose (`rescue` mode)
+# Rescuing and Line-Editing Scientific Prose (`edit` mode)
 
-Read this file when asked to rewrite, clean up, or polish dense AI-authored
-scientific text—including pre-`scrivmark` polish in `research-advisor` Track A/B
-or standalone rescue of existing drafts and two-page briefs.
+Read this file when asked to rewrite, de-accrete, or lightly line-edit existing
+scientific text. All Gotchas and voice rules in [SKILL.md](../SKILL.md) apply
+and are not repeated here.
 
-## Why AI drafts tire human readers
+## 1. Triage, whole-document map, and invariants
 
-AI scientific drafts are usually grammatically sound yet tiring for five
-structural reasons:
+1. **Triage (sections and full drafts):** Mark each passage *leave*,
+   *line-edit*, *rescue*, or *redraft*. `edit` is a local craft pass; if a
+   whole section runs in chronological lab order with equal weight on every
+   sub-result and no coherent argument, say so plainly and recommend a fresh
+   redraft from the evidence pack.
+2. **Whole-document map (multi-section drafts):** Before editing, sketch a
+   3–5 line map of the central question, main answer, key population/scope
+   bounds, and canonical study terms (reusing a supplied coverage map or ledger
+   if present). Keep canonical study terms fixed across sections.
+3. **Passage invariants:** Before rewriting, note every finding, direction,
+   null/opposite contrast, regime or post-hoc bound, citation, cross-ref,
+   `{.Cxx}` binding, math token, and display pointer that must survive.
 
-1. **Wood for the trees & spreadsheet prose.** Paragraphs march cell-by-cell
-   through factorial grids, multi-element decimal arrays, parallel error
-   metrics (reciting raw score, percentage gain, RMSE, and multiple intervals
-   in prose), and internal lab codes instead of stating the scientific
-   mechanism or takeaway first.
-2. **Defensive caveat accretion.** Every sentence guards itself against a
-   hostile reviewer, or a Limitations block piles up ungrouped bullets and
-   administrative plumbing (repaired parsing bugs, unchanged reruns).
-3. **Abstract actors and weak voice.** Procedures, models, or "pipelines" act
-   on their own (`A filtering pipeline removes...`, `Re-timing showed...`)
-   where direct first-person active voice (`We removed...`, `We re-timed...`)
-   is clearer.
-4. **Redundant meta-openers and wordiness.** Sentences announce categories
-   before showing them (`We found errors across databases, software, and
-   tables.`) or repeat the same condition tag (`at t = 0.25 ... at t = 2`)
-   across consecutive sentences.
-5. **AI rhetorical tics (in clusters).** Denial before the claim (`establishes
-   X, not Y`; `it is not X, but Y`), repeated `rather than` / `not only...but
-   also` antitheses, announce-then-explain colons (`"X shows why the margin is
-   so narrow:"`), vague filler verbs (`bear on`, `serves as`, `underscores`),
-   padded additive openers (`also mattered`, `also depended`), importance
-   inflation (`crucially`, `importantly`, `genuinely`, `robust`, `landscape`,
-   `-shaped`), aphoristic closers, bold-lead-in numbered or bulleted lists in
-   running prose, semicolon-spliced long sentences, and hollow sound metaphors
-   (`quiet`, `silence`) for physical absences.
+## 2. Rescue rules (section-aware)
 
-## How to rescue without losing the science
+- **Results and Discussion (point first, condition second, number last):**
+  - Open with the scientific finding or mechanism rather than eligibility pass
+    counts or `"Figure X shows..."` (put `(Fig. X)` in parentheses). Keep
+    sentence 1 faithful to which variable, subset, or combined product
+    establishes the claim.
+  - **Do not read tables aloud.** Where prose stacks parallel metrics or
+    intermediate grid cells, keep the primary metric (with uncertainty or
+    interval status) and key endpoints inline. Defer secondary breakdowns only
+    to a **verified** display; if unverified, keep primary uncertainty inline or
+    flag trimmed values in `### Change record`.
+  - State a shared regime, range, or time horizon once instead of repeating its
+    endpoints in every sentence. State findings positively where honest.
+- **Methods (exempt from numeral trimming and forest-first):**
+  - Keep chronological order, eligibility rules, definitions needed to follow
+    the comparison, exact replication parameters, and routine passives. Cut
+    only dead weight and redundancy.
+- **Introduction:** Keep funnel order (known -> gap -> approach), not a
+  mini-abstract opener on every paragraph.
+- **Limitations:** Preserve explicit priority rankings (e.g., a ranked top
+  three) when they weight what matters most. Keep caveats in the main text that
+  change how readers take a headline result; propose demoting minor caveats or
+  audit plumbing to a supplement table in `### Change record`. Convert
+  ungrouped 5–10 bullet dumps into thematic prose paragraphs in general (not
+  strictly; keep a concise list when structured comparison reads better).
+- **Sentence craft and concision:**
+  - Tighten rather than bloat, adding words only for a missing definition or
+    concrete anchor. Cut empty category-announcing sentences (`"We found errors
+    across X, Y, and Z."`) while keeping section-organising framing sentences.
+  - Break overloaded 35+ word multi-clause sentences into separate sentences
+    rather than splicing with semicolons. Keep short sentences where
+    conclusions land without chaining choppy fragments. Keep clean anchor
+    numbers instead of awkward verbal paraphrases.
+  - Trim rhetorical clusters (generic importance inflation, hollow metaphor,
+    padded additive openers, stacked `not X, but Y` pivots,
+    announce-then-explain colons, bold-lead-in lists, aphoristic closers) while
+    leaving technical senses intact.
 
-Work in three mental steps: **lock the invariants → lead with the forest →
-trim spreadsheet clutter and check fidelity.**
+## 3. Light `line-edit` (human and student drafts)
 
-### 1. Lock the scientific invariants first
+Preserve paragraph boundaries, section flow, and author voice. Tighten dead
+weight, smothered verbs, actor-hiding passives, buried predicates, and
+repetition locally without imposing first-person voice, collapsing intentional
+lists, or stripping numbers unless asked.
 
-Before rewriting a word, list every substantive element that must survive:
-- Main finding(s), direction of effects, and any null, mixed, or opposite-sign
-  contrasts.
-- Essential scope, post-hoc, and physical-regime bounds (e.g., within-region
-  vs transfer; which specific variable or **post-hoc combination** establishes
-  a claim; local slope *"measured over small changes"*; *"once methane is
-  abundant enough to form a cooling haze"*).
-- Required citations (`[@key]`), math (`$...$`), figure/table/supplement
-  pointers, and spelling variety.
+## 4. Two-page plain-language briefs
 
-Never drop a distinct substantive limitation or negative contrast to make prose
-smoother. **Never add unsupported exclusivity** (`only`, `never`, `solely`),
-and **never turn a tiny non-zero difference into unqualified "matched"** (use
-`"virtually matched"` or `"essentially no difference"`).
+Respect the two-page budget. Write calm, concrete, connected prose for a
+curious non-specialist, never warm, breezy, or cute. Drop bold-lead-in blocks,
+numbered lists, and bare parenthetical claim IDs (`(C01)`) leaking into prose,
+while keeping active `[value]{.C01}` bindings unless asked for unbound text.
+Replace raw statistical score units with concrete anchors (checking any derived
+ratio arithmetically), keep real uncertainty and scope limits visible, and move
+administrative rerun plumbing out of the brief (logging it in Change record).
 
-### 2. Lead with the forest, cut spreadsheet clutter, stay concise
+## 5. Final reconciliation and `### Change record`
 
-- **Put the accurate headline or mechanism in sentence 1.** Never open with
-  administrative pass counts or grid setup (`Eighteen of 24 trial cells met
-  eligibility...`, `In the factorial sweep...`), and never open or close a
-  paragraph with `"Figure 2c compares..."`—state the finding and cite
-  `(Fig. 2c)` in parentheses. Keep sentence 1 strictly faithful to *which*
-  model or combination establishes the claim (e.g., if only a post-hoc product
-  does, say so right in sentence 1).
-- **Do not read a table aloud in prose.** When a source stacks parallel metrics
-  (raw score + percentage reduction + RMSE + dual bootstrap intervals) or
-  multi-element arrays, keep the **primary metric** (with its uncertainty or
-  qualitative interval status) and key endpoint magnitudes in prose, and point
-  to the cited figure or table for parallel breakdowns and intermediate cells.
-  Establish a shared range or horizon once rather than repeating its endpoints
-  in every sentence.
-- **Default to concise first-person active voice.** Prefer `"We found"`,
-  `"We removed"`, `"We checked"`, and `"We re-timed"` over passive voice or
-  abstract actors unless passive genuinely serves topic-first clarity. Cut
-  redundant category-announcing umbrella sentences (`"We found errors across
-  X, Y, and Z."`) and aim to finish **as tight as or shorter than the source**
-  unless essential context was missing.
-- **Keep sentences crisp and natural.** Aim for direct sentences (roughly
-  15–25 words, one clear move each). Break long multi-clause sentences into
-  separate sentences rather than leaning on semicolons. Prefer occasional
-  parentheses over em-dashes for light asides or brief clarifications. Keep
-  clean anchor numbers rather than awkward verbal paraphrases.
-- **Convert bold-header lists and 5–10 bullet limitation dumps into connected
-  prose.** Group related caveats thematically into 2–3 tight paragraphs rather
-  than bullet blocks or `First… Second… Sixth…` enumeration.
-- **State findings positively where honest** without turning intervals spanning
-  zero into claims of no effect or equality.
+Re-read cold against the source; on multi-section drafts, align populations,
+limits, and canonical terms across Abstract, Results, Discussion, captions, and
+brief, cutting duplicate caveat boilerplate. Run `scripts/diff_invariants.py`
+when shell access is available.
 
-### 3. Reader's-eye and fidelity pass
-
-Read your rewrite cold as a colleague from a neighbouring discipline:
-- **Forest & concision check:** Can a reader state the paragraph's main point
-  after sentence 1? Did you avoid repeating the same condition or caveat twice?
-- **Avoid RLHF-sweet and staged AI prose:** Cut announce-then-explain colons
-  (`"X shows why Y is so narrow:"`), folksy didactic openers (`"Planets do not
-  warm or cool overnight"`), `"bear on"`, `"Crucially,"`, `"genuinely"`,
-  `"also mattered"`, stacked `not X, but Y` pivots, and aphoristic closers.
-  Keep semicolons and em-dashes rare.
-- **Fidelity check:** Re-check every remaining number, sign, regime or post-hoc
-  qualifier, math expression, citation key, and British/US spelling against the
-  source.
-
-## Register adjustments for a two-page plain-language brief
-
-When the audience is a broad interested reader (journalist, student, scientist
-from another field):
-- Write tight, connected, active-voice paragraphs—drop bold-lead-in blocks,
-  numbered lists, and raw internal claim IDs (`(C01)`, `(C12)`).
-- Sound like a careful scientist explaining the puzzle clearly to a curious
-  colleague: calm, concrete, and direct, **never** coached to sound warm,
-  breezy, or cute.
-- Keep concise, tangible anchors rather than raw statistical units (`nats of
-  log score`) or dense score intervals, while preserving honest uncertainty
-  and real limits. Drop purely administrative housekeeping (like a software
-  rerun that changed no results) from the brief prose, noting it in a
-  one-line author note if helpful.
-- Keep sentences short and uncrowded (avoid 35+ word sentences when merging
-  bullets into paragraphs).
+Return clean revised prose first. Omit the footer on light single-paragraph
+edits with no substantive moves; otherwise append `### Change record`:
+- **Numbers trimmed, rounded, or derived** and verified destination (or
+  `[verify destination]`).
+- **Qualifiers/caveats moved or proposed for supplement demotion.**
+- **Term map** for expanded shorthand.
+- **Flags:** unresolved contradictions, source overclaims, missing facts, or
+  sections recommended for redrafting.
 
 ## Worked examples
 
-### Example A — Spreadsheet Results → primary metric, active voice, clean anchors
+### Example A: Spreadsheet Results -> primary metric with CIs and honest Change record
 
-*Before (source pattern):*
+*Before:*
 > Across the four tested temperature treatments (16, 20, 24 and 28 °C), the
 > filtering pipeline removed 112, 134, 189 and 241 corrupted logger records
 > (Table S2). Mean metabolic rate rose from 0.41 (95% CI 0.37–0.45) to 0.52
@@ -134,15 +104,23 @@ from another field):
 > from 98% at 16 °C to 96% at 20 °C, 84% at 24 °C and 51% at 28 °C. Figure 2
 > shows the survival and metabolic curves.
 
-*After (rescued):*
-> Warming above 20 °C sharply raised metabolic demand and cut survival nearly
-> in half (Fig. 2, Table S2). After we removed corrupted logger records across
-> the four treatments (Table S2), mean metabolic rate more than tripled from
-> 0.41 mg O₂ g⁻¹ h⁻¹ at 16 °C to 1.48 at 28 °C, while survival dropped from
-> 98% to 51% (with most of the decline above 20 °C). Parallel log-scale
-> contrasts and treatment intervals appear in Table S2.
+*After:*
+> Higher temperatures more than tripled mean metabolic rate and nearly halved
+> survival across the 16–28 °C range (Fig. 2). After we removed corrupted
+> logger records across the four treatments (Table S2), mean metabolic rate
+> rose from 0.41 mg O₂ g⁻¹ h⁻¹ (95% CI 0.37–0.45) at 16 °C to 1.48 (1.35–1.61)
+> at 28 °C, while survival dropped from 98% to 51% (mostly between 20 °C and
+> 28 °C).
+>
+> ### Change record
+> - **Numbers trimmed:** 20 and 24 °C values, per-treatment removed logger
+>   counts (112, 134, 189, 241; in Table S2), and log-scale increments (0.24,
+>   0.77, 1.28) `[verify that intermediate CIs and log-scale contrasts appear in
+>   a table or supplement before submission]`.
+> - **Derived ratios:** "more than tripled" (1.48 / 0.41 = 3.61); "nearly
+>   halved" (51% / 98% = 0.52).
 
-### Example B — Defensive AI abstract closer → clean scientific prose
+### Example B: Hollow AI closer -> restraint without fabrication
 
 *Before:*
 > These findings underscore the importance of robust multi-species monitoring
@@ -151,7 +129,10 @@ from another field):
 > and remains subject to several caveats.
 
 *After:*
-> Separating seasonal turnover from site-level detectability depended on
-> accounting for camera downtime (ignoring it overstated winter absences at
-> high-elevation sites). Because our detections come from two mild winters,
-> whether this bias grows under heavy snow remains to be tested.
+> [State the specific implication for monitoring design and the main caveat
+> that affects how readers should interpret the headline result.]
+>
+> ### Change record
+> - **Removed:** Generic concluding filler and pre-scoring bug-fix plumbing.
+> - **Missing substance:** Source named neither a concrete implication nor the
+>   caveats; left placeholder rather than fabricating facts.

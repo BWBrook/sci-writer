@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Deterministic Tier 1 checks for sci-edit snippet evaluations.
 
-Standard library only. Reports prose metrics (numeral density, word count,
-sentence length, watched AI-vocab/devices), required token preservation,
-British/US spelling drift, and review-mode noise statistics.
+Standard library only. Reports prose metrics, invariant diffs (added/removed
+numerals, exclusivity words, bidirectional UK <-> US spelling drift), required
+token preservation, and review-mode noise statistics.
 
 Usage:
   python3 evals/sci-edit/tools/check_tier1.py --source snippets/01.md --candidate out.md --mode rescue
@@ -17,46 +17,50 @@ import re
 import sys
 from pathlib import Path
 
+# Import the portable invariant differ bundled inside skill/sci-edit/scripts
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "skill/sci-edit/scripts"))
+import diff_invariants as di  # noqa: E402
+
+# Unconditional filler/AI-tell phrases (excludes technical terms like robust/landscape/quiet/-shaped)
 WATCH_WORDS = (
-    "quiet", "quietly", "silence", "silent", "-shaped", "landscape", "delve",
-    "crucial", "crucially", "genuinely", "notably", "importantly", "robust",
-    "nuanced", "underscore", "underscores", "highlight", "highlights",
-    "pivotal", "striking", "strikingly", "tapestry", "interplay",
-    "multifaceted", "testament", "bolster", "showcase", "serves as",
-    "stands as", "bear on", "also mattered", "also depended",
+    "delve", "crucial", "crucially", "genuinely", "notably", "importantly",
+    "nuanced", "underscore", "underscores", "pivotal", "striking",
+    "strikingly", "tapestry", "interplay", "multifaceted", "testament",
+    "bolster", "showcase", "serves as", "stands as", "bear on",
+    "also mattered", "also depended",
 )
 HEDGES = (
     "may", "might", "could", "possibly", "potentially", "perhaps", "suggest",
     "suggests", "suggesting", "appear", "appears", "seem", "seems", "likely",
     "plausibly", "arguably",
 )
-UK_TO_US = {
-    "analysed": "analyzed",
-    "analyse": "analyze",
-    "recognisable": "recognizable",
-    "understorey": "understory",
-    "behaviour": "behavior",
-    "favour": "favor",
-    "favourable": "favorable",
-    "modelled": "modeled",
-    "modelling": "modeling",
-    "characterised": "characterized",
-    "optimisation": "optimization",
-    "normalisation": "normalization",
-    "organise": "organize",
-    "stabilise": "stabilize",
-    "stabilises": "stabilizes",
-    "destabilises": "destabilizes",
-    "disc": "disk",
-}
 
 NEG_RE = re.compile(r"\b(not|no|never|neither|nor|cannot|without)\b|n't\b", re.I)
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’-]*")
-SENT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\[“\"(])")
 ANTITHESIS_RE = re.compile(r"\bnot only\b|\brather than\b|\bnot [a-z]+,\s+but\b", re.I)
 PARTICIPLE_TAIL_RE = re.compile(
     r",\s+(?:thereby\s+)?(?!during|including|according|following|using|regarding|concerning|excluding|notwithstanding)[a-z]{3,}ing\b"
 )
+ABBREV_PATS = (
+    r"\b(?:e\.g\.|i\.e\.|w\.r\.t\.|i\.i\.d\.)",
+    r"\bet al\.",
+    r"\b(?:Fig|Figs|Tab|Eq|Eqs|Sec|cf|vs|etc|resp|approx|Dr|Prof)\.",
+    r"(?<=\d)\.(?=\d)",
+)
+
+
+def split_sentences(text: str) -> list[str]:
+    prot = text
+    for pat in ABBREV_PATS:
+        prot = re.sub(pat, lambda m: m.group().replace(".", "\uE000"), prot, flags=re.I)
+    out, start = [], 0
+    for m in re.finditer(r"(?<=[.!?])\s+(?=[A-Z\[“\"(])", prot):
+        out.append(text[start:m.start()].strip())
+        start = m.end()
+    if text[start:].strip():
+        out.append(text[start:].strip())
+    return [s for s in out if s]
 
 
 def clean_prose(text: str) -> str:
@@ -66,6 +70,7 @@ def clean_prose(text: str) -> str:
     text = re.sub(r"\$[^$\n]*\$", " MATH ", text)
     text = re.sub(r"\[([^\]@]*)\]\{\.[^}]*\}", r"\1", text)
     text = re.sub(r"\[@[^\]]*\]", "", text)
+    text = re.sub(r"@[A-Za-z][A-Za-z0-9_.:-]*", "", text)
     text = re.sub(r"<[^>]+>", "", text)
     return text
 
@@ -73,7 +78,7 @@ def clean_prose(text: str) -> str:
 def count_numerals(par: str) -> int:
     par = re.sub(r"(?m)^\s*\d+\.\s+", "", par)
     par = re.sub(
-        r"\b(Fig(ure)?s?\.?|Table|Section|Supplementary [A-Za-z]+\.?|ESM)\s+S?\d[\w.*]*",
+        r"\b(Fig(ure)?s?\.?|Table|Tab\.|Section|Supplementary [A-Za-z]+\.?|ESM)\s+S?\d[\w.*]*",
         "",
         par,
     )
@@ -119,7 +124,7 @@ def prose_metrics(text: str) -> dict:
         words += len(bwords)
         low = [w.lower() for w in bwords]
         low_block = block.lower()
-        bsents = [s for s in SENT_RE.split(block) if s.strip()]
+        bsents = split_sentences(block)
         sents += len(bsents)
         cur_short = 0
         for s in bsents:
@@ -161,31 +166,15 @@ def prose_metrics(text: str) -> dict:
     }
 
 
-def spelling_drift(source: str, candidate: str) -> list[str]:
-    src_low = source.lower()
-    cand_low = candidate.lower()
-    drifts = []
-    for uk, us in UK_TO_US.items():
-        if re.search(rf"\b{uk}\b", src_low) and re.search(rf"\b{us}\b", cand_low):
-            drifts.append(f"{uk} -> {us}")
-    return drifts
-
-
-def strip_author_note(text: str) -> tuple[str, bool]:
-    parts = re.split(
-        r"\n+(?:---\s*\n+)?(?:[-*]\s+)?\*{0,2}(?:Author (?:notes?|checks?)|Notes?):\*{0,2}",
-        text,
-        maxsplit=1,
-        flags=re.I,
-    )
-    if len(parts) == 2:
-        return parts[0].strip(), True
-    return text, False
+def strip_footer(text: str) -> tuple[str, bool]:
+    stripped = di.strip_footer(text)
+    return stripped, stripped != text.strip()
 
 
 def review_noise_stats(text: str) -> dict:
+    # Accept both **[CRITICAL]** and **CRITICAL ...** formats
     counts = {
-        s: len(re.findall(rf"(?:\*\*\[{s}\]\*\*|\[{s}\])", text))
+        s: len(re.findall(rf"(?:\*\*\[{s}\]\*\*|\[{s}\]|\*\*{s}\b)", text))
         for s in ("CRITICAL", "MAJOR", "MINOR")
     }
     minor_list = 0
@@ -211,14 +200,16 @@ def main() -> int:
     ap.add_argument("--mode", choices=["rescue", "review"], required=True)
     ap.add_argument("--preserve", nargs="*", default=[])
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--strict", action="store_true", help="Exit 1 on missing tokens or spelling drift")
     args = ap.parse_args()
 
     src = Path(args.source).read_text(encoding="utf-8")
     cand_raw = Path(args.candidate).read_text(encoding="utf-8")
-    cand, has_note = strip_author_note(cand_raw) if args.mode == "rescue" else (cand_raw, False)
+    cand, has_note = strip_footer(cand_raw) if args.mode == "rescue" else (cand_raw, False)
 
     missing_tokens = [tok for tok in args.preserve if tok not in cand]
-    drift = spelling_drift(src, cand)
+    inv = di.compare(src, cand_raw) if args.mode == "rescue" else None
+    drift = inv["spelling_drift"] if inv else di.spelling_drift(src, cand)
 
     result: dict = {
         "mode": args.mode,
@@ -226,7 +217,14 @@ def main() -> int:
         "spelling_drift": drift,
     }
     if args.mode == "rescue":
-        result["has_author_note"] = has_note
+        result["has_change_record"] = has_note
+        result["invariants"] = {
+            "numerals_added": inv["numerals"]["added"],
+            "numerals_removed": inv["numerals"]["removed"],
+            "citations_removed": inv["citations_and_xrefs"]["removed"],
+            "bindings_removed": inv["claim_bindings"]["removed"],
+            "added_exclusivity": inv["added_exclusivity"],
+        }
         result["source_metrics"] = prose_metrics(src)
         result["candidate_metrics"] = prose_metrics(cand)
     else:
@@ -235,7 +233,7 @@ def main() -> int:
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     else:
-        print(f"Mode: {args.mode}" + (" (author note stripped for prose stats)" if has_note else ""))
+        print(f"Mode: {args.mode}" + (" (footer stripped)" if has_note else ""))
         if missing_tokens:
             print(f"  MISSING TOKENS: {missing_tokens}")
         if drift:
@@ -244,12 +242,19 @@ def main() -> int:
             sm, cm = result["source_metrics"], result["candidate_metrics"]
             print(f"  Words:     {sm['words']} -> {cm['words']}")
             print(f"  Numerals:  {sm['numerals']} ({sm['numerals_per_100w']}/100w) -> {cm['numerals']} ({cm['numerals_per_100w']}/100w)")
+            if result["invariants"]["numerals_added"]:
+                print(f"  ADDED NUMS: {result['invariants']['numerals_added']}")
+            if result["invariants"]["added_exclusivity"]:
+                print(f"  ADDED EXCL: {result['invariants']['added_exclusivity']}")
             print(f"  W/sent:    {sm['words_per_sentence']} -> {cm['words_per_sentence']} (sents>35w: {sm['sentences_over_35w']} -> {cm['sentences_over_35w']})")
-            print(f"  Em-dashes: {sm['em_dashes']} -> {cm['em_dashes']} | Semicolons: {sm['semicolons']} -> {cm['semicolons']} | Antitheses: {sm['antitheses']} -> {cm['antitheses']}")
+            print(f"  Em-dashes: {sm['em_dashes']} -> {cm['em_dashes']} | Semicolons: {sm['semicolons']} -> {cm['semicolons']}")
             print(f"  Watch:     {sm['watch_words']} -> {cm['watch_words']}")
         else:
             rs = result["review_stats"]
             print(f"  Report words: {rs['report_words']} | CRITICAL={rs['critical_findings']} MAJOR={rs['major_findings']} MINOR={rs['minor_findings']} (minor_list={rs['minor_list_items']})")
+
+    if args.strict and (missing_tokens or drift):
+        return 1
     return 0
 
 

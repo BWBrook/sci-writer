@@ -1,109 +1,111 @@
 ---
 name: sci-edit
 description: >
-  Review, polish, or rescue scientific writing—journal articles, sections,
-  abstracts, and two-page plain-language briefs—whether written by AI agents or
-  human authors. Use to strip defensive caveat bloat, numeral clutter, private
-  project dialect, and AI prose tics from AI-authored drafts (rescue mode), or
-  to deliver a noise-controlled, voice-preserving editorial audit covering
-  clutter, active voice, architecture, terminology consistency, number/table
-  checks, and abstract structure (review mode). Do not use for technical peer
-  review of methods/statistics, writing new drafts from raw evidence (use
-  sci-draft), or changing scientific claims.
+  Review, line-edit, or rescue scientific writing (journal articles, sections,
+  abstracts, and two-page plain-language briefs), whether AI- or human-authored.
+  Use `review` for a voice-preserving editorial audit; use `edit` (`rescue` or
+  `line-edit`) to tighten prose without altering scientific substance or claim
+  strength. Complements `scrivmark`, `living-paper`, and `research-advisor`. Do
+  not use for technical peer review of methods/statistics or drafting new papers
+  from raw evidence.
 license: CC-BY-SA-4.0
 metadata:
-  version: "0.4.0-dev"
+  version: "0.5.0-rc"
   repository: https://github.com/BWBrook/sci-writer
   attribution: >
-    Review passes, Gotchas, and abstract move-tagging adapted from
-    labarba/sciwrite (Lorena A. Barba & Kyle Niemeyer, CC BY 4.0, derived from
-    Kristin Sainani's Writing in the Sciences, CC BY); AI-rescue rules and
-    overused-device moderation from BWBrook/sci-writer and audit-ai-writing.
+    Review passes, Gotchas, and Nature abstract profile adapted from
+    labarba/sciwrite (Lorena A. Barba & Kyle Niemeyer, CC BY 4.0, from Kristin
+    Sainani's Writing in the Sciences, CC BY); AI-rescue rules and device
+    moderation from BWBrook/sci-writer and audit-ai-writing.
 ---
 
-# sci-edit — Scientific Editorial Review and AI-Draft Rescue
+# sci-edit: Scientific Editorial Review and Prose Rescue
 
-Turn accurate but tiring scientific prose into clear, measured writing that a
-human reader can finish in one sitting—without altering scientific substance,
-claim strength, or the author's legitimate voice.
+Turn accurate but tiring scientific prose into clear, measured writing a person
+can read in one sitting, without altering scientific substance, claim strength,
+or the author's legitimate voice.
 
 Write and revise "in a careful, deliberative and measured hand, with a view to
 communicative scientific clarity rather than an inclination towards rhetorical
 flourish" (Barry W. Brook).
 
-## Choose the mode
+## Choose the deliverable and scope
 
-Pick the mode that matches the request; default to **review** for human drafts
-or ambiguous review requests, and **rescue** when asked to rewrite, clean up,
-or de-accrete dense AI-authored text.
+Route by **what the user asked to receive**, not by authorship. Default to
+**`review`** on ambiguous requests.
 
-| Mode | When to use | Reference files to read | Deliverable |
+| Mode | When to use | Load | Deliverable |
 |---|---|---|---|
-| **rescue** | Rewriting or polishing AI-accreted prose (a section, brief, abstract, or pre-`scrivmark` draft in `research-advisor`) | [references/ai-rescue.md](references/ai-rescue.md) (+ [references/abstract-review.md](references/abstract-review.md) for abstracts) | Clean revised prose first; brief bullet note (2–4 lines) only if a substantive cut, ambiguity, or non-abstract detail needs author attention. |
-| **review** | Editorial audit of a student, collaborator, or draft manuscript without silently rewriting | [references/review-passes.md](references/review-passes.md) (+ [references/abstract-review.md](references/abstract-review.md) if an abstract is present) | Structured, noise-controlled report grouped by pass, with `CRITICAL`/`MAJOR` in full, `MINOR` collapsed, untagged `Content notes`, and top priorities. |
-| **abstract-review** | Checking a standalone abstract or summary paragraph | [references/abstract-review.md](references/abstract-review.md) | Active parameters, move-tagged rendering, Pass 6 structural findings, abstract-scoped Passes 1/2/4, and advisory accessibility notes. |
-| **targeted** | One specific check (e.g., passive voice, terminology, numbers, AI tics) | Relevant pass in [references/review-passes.md](references/review-passes.md) or [references/ai-rescue.md](references/ai-rescue.md) | Findings or edits strictly for the requested pass only. |
+| **review** | Editorial audit without editing files (default for ambiguous requests, student feedback, or reader's-editor passes) | [review-passes.md](references/review-passes.md) (+ [abstract-review.md](references/abstract-review.md) if an abstract is present) | Noise-controlled report: `CRITICAL` in full, representative `MAJOR` blocks, collapsed `MINOR` one-liners, untagged `Content notes`, and top priorities. |
+| **edit (`rescue`)** | Rewriting or de-accreting dense AI-authored sections, articles, abstracts, or two-page briefs | [ai-rescue.md](references/ai-rescue.md) (+ [abstract-review.md](references/abstract-review.md) `edit` rules for abstracts) | Clean prose first, plus a `### Change record` whenever numbers, caveats, pointers, terms, or bindings change. |
+| **edit (`line-edit`)** | Tightening a human/student draft or lightly polishing readable prose | [ai-rescue.md](references/ai-rescue.md) (§3) and relevant passes in [review-passes.md](references/review-passes.md) | Locally tightened prose preserving paragraph flow and author voice, plus a brief `### Change record` for non-trivial changes. |
+
+- **Targeted scope:** When asked for one check (passive voice, terminology,
+  numbers, or an abstract alone), run only that pass or reference.
+- **Files and `scrivmark`:** Never edit files on disk in `review`. In `edit`,
+  return prose in chat unless asked to edit in place. Where `scrivmark` is
+  active, deliver `review` as anchored comments and `edit` as tracked changes.
+- **Lanes and escalation:** Where a lead writer already owns the voice (as in
+  `research-advisor` Track A), a reader's editor runs `review` only. If a whole
+  section fails structurally (analysis order, equal weight on every sub-result,
+  missing argument), say so and recommend a fresh redraft from the evidence.
 
 ## Non-negotiable Gotchas
 
-Apply these in every mode without exception:
+Apply in every mode:
 
-- **Never change claim strength, direction, or exclusivity.** Do not turn
-  "is associated with" into "causes", a null/inconclusive result ("intervals
-  spanned zero") into "no effect" or "equal", a small non-zero difference into
-  unqualified "matched" (use "virtually matched" or "essentially no
-  difference"), a within-region result into a new-region transfer, or a
-  comparison of two tested endpoints into an unsupported exclusivity claim
-  (`only`, `never`, `solely`). In `review` mode, flag overclaims (`prove`,
-  `optimal`, `controls` without causal evidence) under untagged **Content
-  notes** with a measured option—never silently weaken or strengthen them.
-- **Never invent facts, numbers, figures, or citations.** If a required element
-  is missing (such as an unstated main result in an abstract), flag it and use
-  a placeholder like `[main result]` rather than fabricating content.
-- **Preserve source markup intact.** Keep Pandoc citations (`[@key]`), LaTeX
-  commands (`\cite`, `\ref`, `\label`), equations and inline math (`$...$`),
-  and table/figure identifiers (`Fig. 2`, `Table 1`, `ESM S5.12`) syntactically
-  valid. Only change a number inside text or math when fixing a verified
-  internal contradiction in `review` mode.
-- **Preserve the author's spelling variety.** Keep British (`analysed`,
-  `recognisable`, `understorey`, `disc`) or US (`analyzed`, `center`) spelling
-  as found in the source; flag mixed spelling within one document as `MINOR`.
-- **Keep legitimate field vocabulary.** Established terms of art (`occupancy
-  probability`, `detection history`, `finite-volume method`, `obligate-seeder`)
-  are disciplinary vocabulary, not jargon to cut. Replace private *project*
-  shorthand (`primary bird panel`, `the step, the rises`, `development
-  prediction` without context), not real domain terms.
-- **Do not silently edit files in `review` mode.** A review returns a report;
-  apply changes only when asked.
-- **Leave clean prose alone.** If a passage is already clear, consistent, and
-  measured, say so plainly and report no `CRITICAL` or `MAJOR` findings (and in
-  `rescue` mode, make at most light trims). Never rewrite good prose just to
-  demonstrate effort.
+1. **Never change claim strength, direction, scope, or exclusivity.** Keep
+   association distinct from causation, inconclusive intervals spanning zero
+   distinct from "no effect" or equivalence, and small non-zero estimates
+   accompanied by their uncertainty (never collapse them to exact equality or
+   unqualified "essentially no difference"). Never add unsupported exclusivity
+   (`only`, `never`, `solely`) or round across zero or a statistical threshold
+   (e.g., `0.047` -> `0.05`). Flag source overclaims (`prove`, `optimal`,
+   `controls` without causal design) with measured options in **Content notes**
+   (`review`) or **Change record** (`edit`) rather than silently rewriting them.
+2. **Never invent facts, numbers, displays, or citations.** Use bracketed
+   placeholders (`[state main finding]`, `[citation needed]`) when substance is
+   missing. Never attach an existing `Table X` or `Fig. Y` pointer to trimmed
+   numbers unless the source or visible display confirms they live there.
+3. **Preserve markup, bindings, and numerical integrity.** Keep Pandoc
+   citations (`[@key]`), Quarto cross-refs (`@fig-`, `@tbl-`, `@sec-`, `@eq-`),
+   `living-paper` claim bindings (`[value]{.C01}`), LaTeX commands, math
+   (`$...$`), and display IDs valid. For verified internal numerical clashes:
+   flag and propose the fix with arithmetic shown in `review`; in `edit`, apply
+   only when authorised or verifiable from visible data, else keep and flag.
+4. **Preserve spelling variety and real technical terms.** Keep British or US
+   spelling as found (flag mixed spelling as `MINOR`). Protect established
+   domain terms (`occupancy probability`, `robust standard errors`, `landscape
+   genetics`, `hump-shaped`) and canonical study terms defined across the
+   paper; replace only opaque, undefined internal shorthand.
+5. **Leave clean prose alone.** When a passage is already clear and measured,
+   say so plainly (zero `CRITICAL`/`MAJOR` in `review`, minimal or no edits in
+   `edit`).
 
 ## Voice, moderation, and restraint
 
-- **Default to active voice** unless circumstances directly dictate passive
-  (such as routine Methods steps where the actor is irrelevant, or genuine
-  topic-first emphasis). Name who did what (`we removed`, `we re-timed`,
-  `we compared`) rather than letting abstract "recipes" or analyses act on
-  their own.
-- **Prefer occasional parentheses over em-dashes** for light asides or brief
-  glosses; keep em-dashes rare.
-- **Moderate, never ban.** Passive voice, negations, hedges, and contrasts all
-  have legitimate uses. Watch for **clusters** and purposeless repetition—and
-  do **not** add dramatic fragments, announce-then-explain colons (`"X shows
-  why Y is so Z:"`), or artificial sentence-length swings to make prose sound
-  lively.
+- **Active voice by role:** Use direct first-person active voice (`We removed`,
+  `We tested`) for author actions and decisions; make the phenomenon or model
+  the subject of findings (`Warming raised...`, `Full EcoStack lowered...`).
+  Keep routine actor-irrelevant passives in Methods, and never turn another
+  team's work into `we`.
+- **Define before use:** Introduce unfamiliar terms and study quantities before
+  using them.
+- **Punctuation and clusters:** Prefer occasional parentheses over em-dashes;
+  keep em-dashes and semicolons rare. Moderate clusters of rhetorical padding
+  (generic importance inflation, stacked `not X, but Y` pivots,
+  announce-then-explain colons, aphoristic closers, hollow metaphor) without
+  banning individual words. Never add folksy warmth or staged sentence swings.
 
 Could every revised sentence be read aloud to a colleague without sounding like
 a performance? If not, simplify it.
 
-## Optional mechanical scan (long manuscripts only)
+## Optional post-edit invariant check
 
-For full manuscripts (not short 1–3 paragraph snippets), you may run a quick
-triage scan before manual editing to locate the densest paragraphs:
+With shell access, run the bundled zero-dependency diff helper after `edit` to
+verify that no numbers, citations, cross-refs, `{.Cxx}` bindings, or spelling
+drifted silently, and use its output to verify the `### Change record`:
 
-- `python3 skill/sci-writer/scripts/prose_check.py <draft.md>` (if present in the repo), or
-- `python3 ~/.claude/skills/audit-ai-writing/scripts/audit_ai_writing.py --genre scientific <draft.md>`
-
-Treat counts strictly as places to look, never as numerical targets or scores.
+```bash
+python3 scripts/diff_invariants.py <before.md> <after.md>
+```
