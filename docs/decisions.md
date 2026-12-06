@@ -80,6 +80,27 @@ Confirmed from Barry's blind reading of five fresh micro-snippets (`m06–m10`, 
   original snippet with word-level diffs highlighted for each blinded option (plus a clean-prose
   toggle).
 
+## 2026-12-06: `sci-edit` v0.4 reaches micro-snippet plateau; diff scorer confirmed; move to external review (Barry & Neon)
+
+Confirmed from Barry's blind reading of seven fresh diff-highlighted pairs (`m12–m18`,
+`evals/sci-edit/results/iter-04.md`) alongside blinded OpenAI Codex (`gpt-6.2-sol`) Tier 1 grading:
+
+- **Diff-highlighted scorer confirmed:** "The diff-based approach we used here was really helpful."
+  Barry evaluated 7 pairs rapidly and cleanly, with `Diff (all)` / `Added only` / `Clean prose`
+  toggles and separate option-level chips.
+- **Single-paragraph rescue prose has reached ceiling / diminishing returns:** Barry's blind picks
+  split 4–3 (`v0.3` vs `v0.4`) with zero `both-weak` verdicts and zero `Wood for trees`, `Too dense`,
+  or `AI tic / RLHF-sweet` faults across all 14 cards ("We must be getting close here, because I'm
+  finding it hard to tie-break, and they're both much better than the original!").
+- **Tier 1 cross-lab fidelity breaks the tie cleanly for `v0.4`:** `v0.4` scored 32/32 assertions,
+  8/8 factual fidelity, and 6–2 blinded Codex preference (vs `v0.3` 30/32, 7/8 fidelity). On `m15`,
+  `v0.3` sounded marginally smoother only because it collapsed `lower-tail p = 0.0076–0.047` to
+  `all p < 0.05` — confirming why the cross-lab fidelity gate stays paired with human taste.
+- **Next gate:** Stop further micro-snippet passes on `sci-edit` and commission independent external
+  reviews of `skill/sci-edit/` v0.4 from seven models (Fable, Opus, Astra, Sol, Terra, Carbon,
+  Argon) using the common prompt in `evals/sci-edit/external-review-prompt.md`, with Neon
+  adjudicating the feedback before freezing `sci-edit` v1.0.
+
 ## 2026-11-19: hypotheses to test, in Barry's words (Barry)
 
 These are Barry's views with his own qualifications kept. They direct the first test and are not
