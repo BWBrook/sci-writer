@@ -10,7 +10,7 @@ description: >
   from raw evidence.
 license: CC-BY-SA-4.0
 metadata:
-  version: "0.5.0-rc"
+  version: "1.0.0"
   repository: https://github.com/BWBrook/sci-writer
   attribution: >
     Review passes, Gotchas, and Nature abstract profile adapted from
@@ -78,9 +78,11 @@ Apply in every mode:
    domain terms (`occupancy probability`, `robust standard errors`, `landscape
    genetics`, `hump-shaped`) and canonical study terms defined across the
    paper; replace only opaque, undefined internal shorthand.
-5. **Leave clean prose alone.** When a passage is already clear and measured,
-   say so plainly (zero `CRITICAL`/`MAJOR` in `review`, minimal or no edits in
-   `edit`).
+5. **Respect already-clear sentences without leaving clutter behind.** When a
+   passage is already clear and measured, say so plainly (zero `CRITICAL`/
+   `MAJOR` in `review`, minimal or no edits in `edit`). Restraint protects
+   substance and clean sentences; still break overloaded, semicolon-spliced, or
+   defensively padded sentences when asked to edit.
 
 ## Voice, moderation, and restraint
 

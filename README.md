@@ -19,9 +19,11 @@ subject here.
 - [`docs/decisions.md`](docs/decisions.md): what has been decided, and by whom.
 - [`docs/process.md`](docs/process.md): the process proposed here: who writes, in what stages, with
   what checks.
-- [`skill/sci-edit/`](skill/sci-edit/): editorial review and AI-draft rescue skill (currently
-  v0.5.0-rc, after four blind snippet iterations and an eight-model cross-lab external review;
-  includes bundled `scripts/diff_invariants.py` and complements `BWBrook/research-advisor`).
+- [`skill/sci-edit/`](skill/sci-edit/): editorial review and AI-draft rescue skill (**v1.0.0**,
+  validated across four blind snippet iterations, an eight-model external review, and a held-out
+  three-lab full-manuscript evaluation on `BWBrook/dsipa-dev`; includes bundled
+  `scripts/diff_invariants.py`, installed globally via `~/.claude/skills/sci-edit`, and complements
+  `BWBrook/research-advisor`).
 - [`evals/sci-edit/`](evals/sci-edit/): snippet evaluation packs (Iteration 1 review + rescue
   baseline, plus Iterations 2–4 single-paragraph micro-eval packs `m01–m18` harvested from public
   `BWBrook` repositories), deterministic Tier 1 checks, and a blinded diff-highlighted HTML scorer.
@@ -65,7 +67,10 @@ eight models across three labs independently reviewed `sci-edit` v0.4 — Claude
 Opus 5.5 (with a live two-section Codex `gpt-6.2-sol` stress test), Claude Sonnet 5.5, OpenAI
 Codex Astra (`gpt-6.2-astra`), Sol (`gpt-6.2-sol`), Terra (`gpt-6.1-terra`), Gemini 4 Carbon, and
 Gemini 4 Hydrogen — and Gemini 4 Neon adjudicated their reviews (`evals/sci-edit/results/external-review-synthesis.md`)
-into `skill/sci-edit/` v0.5.0-rc.
+into `skill/sci-edit/` v0.5.0-rc, validated it on the held-out `BWBrook/dsipa-dev` manuscript across
+Claude Sonnet 5.5, Codex `gpt-6.2-sol`, and Gemini 4 Neon (audited blind by Codex `gpt-6.2-astra`
+and Barry; `evals/sci-edit/results/heldout-dsipa.md`), stamped `sci-edit` v1.0.0, and installed it
+as a shared skill.
 
 ## Citation
 

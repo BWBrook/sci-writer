@@ -129,6 +129,29 @@ editorial authority to filter, select, reject and integrate them
   fixed all five `v0.4` whole-section regressions on the first pass, and `review`-mode checks
   confirmed zero `CRITICAL` inflation on `07` and a held-out CONSORT-style structured abstract.
 
+## 2026-12-06: held-out three-lab `dsipa-dev` validation, `sci-edit` v1.0.0 freeze, and single-source install (Barry & Neon)
+
+Validated `sci-edit` `v0.5.0-rc` on an untouched 4,559-word manuscript (`BWBrook/dsipa-dev@fdbad64`
+plus companion tables/figures) across Anthropic Claude Sonnet 5.5, OpenAI Codex `gpt-6.2-sol`, and
+Google Gemini 4 Neon (9 runs: `edit` with skill vs baseline + `review` with skill), audited blind
+by OpenAI Codex `gpt-6.2-astra` and scored blind by Barry across 6 complete sections (`d01–d06`;
+`evals/sci-edit/results/heldout-dsipa.md`):
+
+- **Blind human result:** `sci-edit` beat no-skill **4–2** overall (**2–0 Codex**, **2–0 Gemini**,
+  **0–2 Claude** where Claude Sonnet over-preserved dense sentences, confirming Fable's prediction;
+  Astra simultaneously rated `claude-with` strictly higher on full-manuscript fidelity and
+  readability). Across all three labs, `sci-edit` cut word bloat vs baseline, kept zero dropped
+  citations and zero spelling drift, and converged 3/3 in `review` mode on real manuscript defects.
+- **Confirmed wording rule (`d03`):** Barry flagged `"During review,"` as confusing AI/process-log
+  phrasing while favouring `"selected post hoc"`. Folded into `v1.0.0` alongside a Gotcha 5
+  clarification against over-timidity on overloaded sentences and a final period-by-period
+  sign-change / inline-pointer check.
+- **Freeze & install layout confirmed (Barry: "I agree with your mounting recommenation."):**
+  Stamped `skill/sci-edit/` **`v1.0.0`**, installed once globally in `~/.claude/skills/sci-edit/`
+  (synced to Claude, Codex, and Gemini via `~/.claude/bin/install-shared-skills`), kept
+  `BWBrook/sci-writer/skill/sci-edit/` as the public upstream source, and referenced `sci-edit` by
+  name in `research-advisor/workflows/A-manuscript-rescue.md` without mounting duplicate copies.
+
 ## 2026-11-19: hypotheses to test, in Barry's words (Barry)
 
 These are Barry's views with his own qualifications kept. They direct the first test and are not

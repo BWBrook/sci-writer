@@ -37,6 +37,10 @@ and are not repeated here.
   - Keep chronological order, eligibility rules, definitions needed to follow
     the comparison, exact replication parameters, and routine passives. Cut
     only dead weight and redundancy.
+  - Separate **scientific status** (pre-specified vs post hoc, exploratory,
+    chosen to illustrate a case) from **internal drafting history** (`during
+    review`, `review-stage check`, fixed output paths): preserve the scientific
+    status in plain terms (`selected post hoc`) and strip the workflow diary.
 - **Introduction:** Keep funnel order (known -> gap -> approach), not a
   mini-abstract opener on every paragraph.
 - **Limitations:** Preserve explicit priority rankings (e.g., a ranked top
@@ -79,8 +83,10 @@ administrative rerun plumbing out of the brief (logging it in Change record).
 
 Re-read cold against the source; on multi-section drafts, align populations,
 limits, and canonical terms across Abstract, Results, Discussion, captions, and
-brief, cutting duplicate caveat boilerplate. Run `scripts/diff_invariants.py`
-when shell access is available.
+brief, cutting duplicate caveat boilerplate. Verify sign-change wording
+(`turned positive`, `reversed`) against each period separately, and confirm no
+inline figure or table pointer was dropped from a specific example. Run
+`scripts/diff_invariants.py` when shell access is available.
 
 Return clean revised prose first. Omit the footer on light single-paragraph
 edits with no substantive moves; otherwise append `### Change record`:
