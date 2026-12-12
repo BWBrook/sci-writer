@@ -82,6 +82,8 @@ blind drafting on `BWBrook/terra_prisca` across Gemini 4 Neon and OpenAI Codex T
 (`gpt-6.1-terra`), with blinded cross-lab fidelity and cold-reader auditing by OpenAI Codex Sol
 (`gpt-6.2-sol`).
 
+OpenAI Codex (GPT-6) condensed the repository instructions on 12 December 2026.
+
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff). Releases of paper-grade milestones carry a
