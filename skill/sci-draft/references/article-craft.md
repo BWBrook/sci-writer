@@ -110,8 +110,14 @@ inversion:
   specialist, or structured `Background / Methods / Results / Conclusions`) and
   word ceiling (default ~200–250 words).
 - Cover four core elements cleanly: (1) context and specific gap, (2) essential
-  design/corpus, (3) main finding with uncertainty or decisive anchors, and
-  (4) material scope bound and take-home implication.
+  design/corpus, (3) main finding with uncertainty, decisive anchors, and any
+  load-bearing condition folded positively into the finding sentence itself,
+  and (4) a concrete, positive scientific implication or practical takeaway.
+- **Never end an Abstract with a defensive disclaimer list** (`"These results
+  do not establish X, measure Y, or rank Z"`). Placing negative disclaimers in
+  the final sentence reads as an AI tic and weakens the close; keep conditions
+  inline where the finding is stated, and end on what the work changes or
+  enables.
 - Include only numbers that carry the finding or required design denominators
   (such as corpus size or trial allocation). Define any acronym used in the
   abstract itself, avoid one-off convenience acronyms, and keep unglossed

@@ -11,7 +11,7 @@ description: >
   lightly copy-edit an existing manuscript (use `sci-edit` for editing).
 license: CC-BY-SA-4.0
 metadata:
-  version: "0.2.0-dev"
+  version: "0.3.0-dev"
   repository: https://github.com/BWBrook/sci-writer
   attribution: >
     Built from BWBrook/sci-writer principles (Barry W. Brook), adapted from
@@ -102,17 +102,22 @@ Do not write manuscript prose until Step 2 is settled.
    contents, or citation keys. Where an essential value or reference is absent
    from the supplied evidence, write `[TODO: verify ...]` or `[citation needed]`
    and list it in `### Drafting notes`.
-2. **Calibrated, honest claims (no hype, no false equivalence).** State the
-   strongest claim the evidence genuinely supports, paired with its decisive
-   scope bound. Keep association distinct from causation, inconclusive
-   intervals spanning zero distinct from "no effect", and small non-zero
-   estimates accompanied by their uncertainty. Never round across zero or a
-   statistical threshold (`0.047` -> `0.05`). Unlike ML-conference skills,
-   **never hide material limitations or mixed results** to sell the paper.
-3. **Define before use and picture the thing.** Define every unfamiliar term at
-   first use, introduce every quantity before citing it (what is counted,
-   against what), and anchor the opening in a concrete physical, biological, or
-   computational object.
+2. **Calibrated, honest claims with the exact subject intact.** State the
+   strongest claim the evidence genuinely supports, paired inline with its
+   decisive condition. Tightening prose or simplifying for a brief must never
+   change *what* was measured or bounded (a combined product is not one factor
+   alone; an endpoint on a detection window is not an origin; a conditional
+   requirement is not an observed historical trend). A disclaimer later never
+   rescues a swapped noun. Keep association distinct from causation,
+   inconclusive intervals spanning zero distinct from "no effect", and never
+   round across zero or a statistical threshold (`0.047` -> `0.05`). Unlike
+   ML-conference skills, **never hide material limitations or mixed results**
+   to sell the paper.
+3. **Define before use and picture the real thing.** Define every unfamiliar
+   term at first use, introduce every quantity before citing it (what is
+   counted, against what), and anchor the opening in a concrete, verified
+   physical, biological, or computational object without inventing a tidy
+   chronology or narrative sequence that the data do not establish.
 4. **Active voice by role and restraint.** Use first-person active voice (`We
    measured`, `We tested`) for author actions and decisions; put the
    phenomenon, organism, or model as subject of findings (`Warming raised...`,

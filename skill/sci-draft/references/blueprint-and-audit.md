@@ -108,19 +108,30 @@ After drafting (and writing the Abstract last), run four checks:
    evidence pack (and run `python3 scripts/draft_check.py <draft.md>` if shell
    access is available). Confirm that:
    - No figure or table pointer is attached to values that the display does not
-     actually contain (if a planned display does not exist yet, mark it clearly
-     as `[Planned Fig. X: ...]` in the Evidence Map and Drafting notes).
-   - No citation key is invented; mark unverified references `[citation needed]`.
-   - **Compression did not distort scope or attribution:** check every merged
-     or tightened sentence for three common hazards:
-     1. *Entity conflation:* attributing a specific number or outcome from
+     actually contain: verify each panel pointer (`Fig. 2b`) directly against
+     that panel's exact legend or data (if a planned display does not exist
+     yet, mark it clearly as `[Planned Fig. X: ...]` in the Evidence Map and
+     Drafting notes).
+   - No citation key is invented and no cited paper's topic is misattributed:
+     check each reference's actual title or subject in the bibliography before
+     describing what it studied; mark unverified references `[citation needed]`.
+   - **Compression did not swap the mathematical subject or distort scope:**
+     check every tightened sentence (especially in the Abstract, headings, and
+     Brief) for four common hazards:
+     1. *Subject swap:* turning the actual computed quantity into a looser
+        noun (e.g., a joint product reduced to one factor, a conditional
+        requirement stated as an observed rate, or a range boundary stated as a
+        point measurement). Keep load-bearing conditions inline with headline
+        numbers in plain words.
+     2. *Entity conflation:* attributing a specific number or outcome from
         Study/Model A to Studies A and B together.
-     2. *Conditionality hardening:* turning a conditional result (`under
+     3. *Conditionality hardening:* turning a conditional result (`under
         assumption X`, `with either of two rules`, `remains open`) into an
         unconditional verdict.
-     3. *Unsupported field-wide extrapolation:* adding unqualified generalities
-        (`almost none`, `constantly used`, `permanently unresolved`) that go
-        beyond the supplied evidence.
+     4. *Unsupported extrapolation or dropped anchors:* adding unqualified
+        field-wide generalities (`almost none`, `constantly used`) beyond the
+        evidence, or pruning a core tested threshold or focal case from the
+        brief purely to save words.
    - Sign-change wording (`turned positive`, `reversed`) holds for each cited
      period separately, and scientific status (`post hoc`, `exploratory`) is
      preserved without workflow diary phrasing.

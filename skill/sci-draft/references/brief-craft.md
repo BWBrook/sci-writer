@@ -26,11 +26,13 @@ To print cleanly on one double-sided A4 sheet (two pages in `makedoc` / Quarto):
   compact summary table; up to ~1,050 words only if text-only). Staying inside
   this budget forces real selection; never meet it by cramming more clauses
   into dense 40-word sentences.
-- **Displays (no prose duplication):** Plan 1 high-impact visual or 1 compact
-  comparison table whose caption states the takeaway in plain English. If you
-  include a summary table, let the table hold the structured item-by-item
-  lookup while the prose develops 2–3 vivid examples and cross-cutting lessons;
-  do not narrate every table row again in prose.
+- **Displays (strictly no prose duplication):** Plan 1 high-impact visual or 1
+  compact comparison table whose caption states the takeaway in plain English.
+  If you include a summary table of tested cases, let the table carry the
+  case-by-case breakdown while the prose stays strictly thematic (developing
+  the overarching pattern and 1–2 vivid examples); never walk through the same
+  items in prose and then repeat them row-by-row in a table. If prose already
+  covers each case cleanly, omit the table.
 
 ## Recommended four-part arc
 
@@ -79,6 +81,9 @@ bureaucratic templates):
   confused, and a specialist should never be irked by sloppy imprecision.
 - **Keep sentences uncrowded:** favour clear, direct sentences (avoid 35+ word
   tangles and semicolon splices) while maintaining smooth natural rhythm.
-- **Never let the brief outrun the article's evidence:** Every claim, scope
-  bound, and number in the brief must trace back to the same Evidence Map and
-  ledger as the article (zero drift between the two products).
+- **Never let the brief outrun or strip the article's evidence:** Every claim,
+  computed subject, load-bearing condition, and number in the brief must trace
+  back to the same Evidence Map and ledger as the article (zero drift between
+  the two products). Keep every core tested benchmark or focal case visible so
+  compression never leaves the reader unable to connect the findings to the
+  question.
