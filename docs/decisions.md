@@ -129,6 +129,33 @@ editorial authority to filter, select, reject and integrate them
   fixed all five `v0.4` whole-section regressions on the first pass, and `review`-mode checks
   confirmed zero `CRITICAL` inflation on `07` and a held-out CONSORT-style structured abstract.
 
+## 2026-12-16: `sci-draft` Iteration 2 Track A (`silurian_plants` F3 raw ledger) verdicts and Abstract-caveat rule (Barry & Neon)
+
+Completed lean Track A blind evaluation of `skill/sci-draft/` `v0.2.0-dev` (`7ccb316`) vs undirected
+baseline across Gemini 4 Neon and OpenAI Codex Terra (`gpt-6.1-terra`) drafting wholly fresh from
+the raw `BWBrook/silurian_plants@b0c7467280` Study F3 evidence pack (`for-agents.md`,
+`estimands.md`, `claims.csv`, `figures.md`, `refs.yaml`; existing prose excluded). Audited blind in
+full by OpenAI Codex Sol (`gpt-6.2-sol`) and scored blind by Barry on 2 lean pairs (~2,900 words
+total; `evals/sci-draft/results/iter-02-silurian-f3.md`):
+
+- **Human readability vs estimand-fidelity split:** Barry picked **`sci-draft` v0.2 2–0** (`p01`
+  Terra Article Opening: `"Both are quite good, slight edge to B"`; `p02` Neon Complete Brief:
+  `"Both are *very* good. But rather than fence sit, I'd give A the edge in terms of clear prose,
+  good audience pitch, and the right sort of language for a brief.."`). Simultaneously, Sol scored
+  **`no-skill` 4–0** on strict `estimands.md` fidelity (raw error counts tied: Terra 3 vs 3, Neon
+  14 vs 14) because narrative-hook and tightening pressure caused prominent estimand slips
+  (Terra's Abstract shortened Murzuq's combined encounter product to `"local delivery"` and its brief
+  omitted `431.2 Ma`; Neon's narrative hook created an unsupported `"20-million-year gap"` and
+  spores-then-bodies chronology and dropped conditions beside `8–12×` / `15–23 Myr`).
+- **Confirmed Abstract-closing rule (Barry, `p01`):** Flagged the closing sentence of both Abstracts
+  (`"They do not establish..."` / `"These results describe conditions for compatibility, not..."`)
+  as a classic AI tic: `"The last sentence of the abstract is a classic AI-tic way of caveating."` /
+  `"Last sentence of abstract is, like A, a poor place to caveat."` Confirmed fix for `v0.3`: fold
+  essential conditions positively into the finding sentence itself and close the Abstract on a
+  concrete, positive scientific implication rather than a negative disclaimer list.
+- **Lean 2-pair scorer format works:** ~2,900 words total across 2 pairs gave clear human signal in
+  a single short pass while Codex Sol carried the full-manuscript estimand audit.
+
 ## 2026-12-16: `sci-draft` Iteration 1 Track B (`terra_prisca`) verdicts, AI-tic catches, and human-eval scale limit (Barry & Neon)
 
 Completed Track B blind evaluation of `skill/sci-draft/` `v0.1.0-dev` vs undirected baseline across
