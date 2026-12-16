@@ -11,6 +11,11 @@ voice rules in [SKILL.md](../SKILL.md) apply and are not repeated here.
   the science shows in sharp selection, concrete examples, and clear judgement,
   never in hype adjectives (`groundbreaking`, `pivotal`, `crucial`) or folksy
   openings.
+- **Translate working-note idioms into plain scientific prose.** Internal
+  synthesis documents and research memos often use colloquial catchphrases,
+  essayistic shorthand, or prompt-style subheadings (`"what X buys"`,
+  `"what stays open"`). Rewrite them in literal, plain scientific
+  English rather than lifting them verbatim into titles, subheadings, or claims.
 - **Concrete before abstract.** Ground the reader early in what the physical
   system, organism, archive, or equations actually look like before introducing
   formal indices or categorisations.
@@ -44,7 +49,7 @@ field background):
    then state concretely what fails, remains untested, or stays unresolved and
    why.
 3. **Approach and preview of the main answer:** State directly what this study
-   does (active first person: `We reconstructed...`, `We tested...`) and give a
+   does (active first person: `We measured...`, `We tested...`) and give a
    concise preview of the main answer so the reader knows where the argument is
    headed (never leave a mystery-novel twist for page 10).
 
@@ -72,8 +77,10 @@ inversion:
   of the clause they support.
 - **Primary metric + uncertainty inline; parallel grids in tables.** Report an
   effect size with its uncertainty (or concrete anchor counts) and let tables
-  carry multi-column breakdowns. Establish a shared time horizon or regime once
-  rather than repeating it in every sentence.
+  carry multi-column breakdowns. Keep decisive quantitative anchors and named
+  cases in the prose so selection never thins the argument into vague
+  generalities. Establish a shared time horizon or regime once rather than
+  repeating it in every sentence.
 - **State findings positively where honest,** keeping null or inconclusive
   intervals distinct from equality and preserving opposite-sign contrasts.
 - **Avoid interpretation creep** unless writing for a combined `Results and
@@ -107,7 +114,9 @@ inversion:
   (4) material scope bound and take-home implication.
 - Include only numbers that carry the finding or required design denominators
   (such as corpus size or trial allocation). Define any acronym used in the
-  abstract itself and avoid one-off convenience acronyms.
+  abstract itself, avoid one-off convenience acronyms, and keep unglossed
+  technical shorthand out of the Abstract and first paragraph (state the
+  mechanism in plain words and leave specialised parameter labels for the body).
 
 ### Display plans and `living-paper` bindings
 - Every figure or table caption opens with the takeaway sentence first, then

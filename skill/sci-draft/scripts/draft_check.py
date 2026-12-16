@@ -35,6 +35,7 @@ WORKFLOW_TRACE_RE = re.compile(
     r"\b(?:during review|review-stage|supplied results?|provided results?|in the provided|according to the input)\b",
     re.I,
 )
+BRIEF_SHORTHAND_RE = re.compile(r"\b(?:Myr|Gyr|kyr|Ma|Ga|ka|RMSE|MAE|AIC|BIC)\b")
 ABBREV_PATS = (
     r"\b(?:e\.g\.|i\.e\.|w\.r\.t\.|i\.i\.d\.)",
     r"\bet al\.",
@@ -172,6 +173,9 @@ def analyse(raw: str, is_brief: bool = False, bib_keys: set[str] | None = None) 
         warnings.append(f"Brief prose is {total_words} words (target 750-950w for two A4 pages with displays).")
     if RAW_CLAIM_ID_RE.search(prose_body) and is_brief:
         warnings.append(f"Raw parenthetical claim IDs found in brief prose: {RAW_CLAIM_ID_RE.findall(prose_body)}")
+    if is_brief and BRIEF_SHORTHAND_RE.search(prose_body):
+        sh = sorted(set(BRIEF_SHORTHAND_RE.findall(prose_body)))
+        warnings.append(f"Specialist shorthand in brief (check plain-English gloss or spell out): {sh}")
     if WORKFLOW_TRACE_RE.search(prose_body):
         warnings.append(f"Workflow-diary phrases found: {sorted(set(m.lower() for m in WORKFLOW_TRACE_RE.findall(prose_body)))}")
     if missing_bib:

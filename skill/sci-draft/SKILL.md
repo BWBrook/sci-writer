@@ -11,7 +11,7 @@ description: >
   lightly copy-edit an existing manuscript (use `sci-edit` for editing).
 license: CC-BY-SA-4.0
 metadata:
-  version: "0.1.0-dev"
+  version: "0.2.0-dev"
   repository: https://github.com/BWBrook/sci-writer
   attribution: >
     Built from BWBrook/sci-writer principles (Barry W. Brook), adapted from
@@ -69,7 +69,9 @@ Do not write manuscript prose until Step 2 is settled.
    - **Explicit Cut List & 3-tier Number Budget:** separate *headline*,
      *supporting* (prose), and *table/supplement-only* numbers, and list every
      substantive item intentionally kept out of main text with its destination.
-     An empty cut list means selection has not happened.
+     An empty cut list means selection has not happened. Cut redundant
+     diagnostics and secondary caveats, never decisive quantitative anchors or
+     concrete entity names.
    - **Canonical Term Sheet:** one fixed name per entity, metric, or zone;
      mark terms to define at first use and internal repo dialect to keep out.
 2. **Argument-ordered Paragraph Skeleton** ([blueprint-and-audit.md](references/blueprint-and-audit.md) §2):
@@ -86,12 +88,13 @@ Do not write manuscript prose until Step 2 is settled.
    from the settled body. Defer inline `living-paper` claim bindings
    (`[value]{.C01}`) until after the prose settles (or attach them cleanly in
    Step 4) so sentences follow the argument rather than the binding spans.
-4. **Self-audit, provenance check, and handover** ([blueprint-and-audit.md](references/blueprint-and-audit.md) §3):
+4. **Self-audit, conditionality check, and handover** ([blueprint-and-audit.md](references/blueprint-and-audit.md) §3):
    Re-read against the blueprint, run the bundled mechanical checker when shell
-   access is available, verify every number, citation key, and display pointer
-   against the evidence pack, and deliver the draft alongside a concise
-   `### Drafting notes` handover (Cut List, Canonical Term Map, Evidence Map,
-   and any `[TODO]` items). For post-draft prose polishing, follow `sci-edit`.
+   access is available, verify every number, condition, entity attribution,
+   citation key, and display pointer against the evidence pack, and deliver the
+   draft alongside a concise `### Drafting notes` handover (Cut List, Canonical
+   Term Map, Evidence Map, and any `[TODO]` items). For post-draft prose
+   polishing, follow `sci-edit`.
 
 ## Non-negotiable guardrails
 
@@ -118,10 +121,12 @@ Do not write manuscript prose until Step 2 is settled.
    (default British in `BWBrook` repositories). Prefer occasional parentheses
    over em-dashes; keep em-dashes and semicolons rare; moderate rhetorical
    clusters without banning individual words or technical terms.
-5. **Preserve scientific status, strip workflow diary.** Keep `pre-specified`,
-   `post hoc`, `exploratory`, and `illustrative` distinctions visible in plain
-   scientific terms; leave internal repo/review plumbing (`during review`,
-   fixed script paths, unchanged reruns) out of the manuscript prose.
+5. **Preserve scientific status and plain phrasing, strip workflow diary.**
+   Keep `pre-specified`, `post hoc`, `exploratory`, and `illustrative`
+   distinctions visible in plain scientific terms; leave internal repo/review
+   plumbing (`during review`, fixed script paths, unchanged reruns) out of the
+   manuscript prose. Translate informal working-note catchphrases into literal
+   scientific English rather than echoing them verbatim.
 
 ## Optional mechanical self-check
 

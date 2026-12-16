@@ -27,10 +27,11 @@ subject here.
 - [`evals/sci-edit/`](evals/sci-edit/): snippet evaluation packs (Iteration 1 review + rescue
   baseline, plus Iterations 2–4 single-paragraph micro-eval packs `m01–m18` harvested from public
   `BWBrook` repositories), deterministic Tier 1 checks, and a blinded diff-highlighted HTML scorer.
-- [`skill/sci-draft/`](skill/sci-draft/): *de novo* drafting skill (**v0.1.0-dev**, under active
-  cross-lab evaluation) for composing journal articles and two-page plain-language briefs from
-  settled evidence (Decision Blueprint, Claim Index, Explicit Cut List, Argument-Ordered Paragraph
-  Skeleton, unified voice composition, and bundled `scripts/draft_check.py`).
+- [`skill/sci-draft/`](skill/sci-draft/): *de novo* drafting skill (**v0.2.0-dev**, installed
+  globally via `~/.claude/skills/sci-draft` and under active cross-lab evaluation) for composing
+  journal articles and two-page plain-language briefs from settled evidence (Decision Blueprint,
+  Claim Index, Explicit Cut List with anti-over-pruning floor, Argument-Ordered Paragraph Skeleton,
+  unified voice composition, conditionality audit, and bundled `scripts/draft_check.py`).
 - [`evals/sci-draft/`](evals/sci-draft/): Track B and Track A *de novo* drafting evaluation tools,
   including a strictly blinded side-by-side HTML A/B scorer (`tools/build_draft_scorer_html.py`).
 - [`skill/sci-writer/`](skill/sci-writer/): earlier omnibus process skill (draft 0.3, kept as

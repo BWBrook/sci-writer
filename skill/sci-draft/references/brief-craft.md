@@ -26,8 +26,11 @@ To print cleanly on one double-sided A4 sheet (two pages in `makedoc` / Quarto):
   compact summary table; up to ~1,050 words only if text-only). Staying inside
   this budget forces real selection; never meet it by cramming more clauses
   into dense 40-word sentences.
-- **Displays:** Plan 1 high-impact visual or 1 compact comparison table whose
-  caption states the takeaway in plain English.
+- **Displays (no prose duplication):** Plan 1 high-impact visual or 1 compact
+  comparison table whose caption states the takeaway in plain English. If you
+  include a summary table, let the table hold the structured item-by-item
+  lookup while the prose develops 2–3 vivid examples and cross-cutting lessons;
+  do not narrate every table row again in prose.
 
 ## Recommended four-part arc
 
@@ -65,6 +68,12 @@ bureaucratic templates):
   repository builds the brief through `living-paper` / `makedoc` with active
   Pandoc claim bindings (`[value]{.C01}`), either defer bindings to the final
   integration step or preserve active spans cleanly as requested.
+- **Keep concrete names, translate specialist shorthand.** Name the real
+  organisms, sites, models, or studies so an outsider can trace what is being
+  discussed (never anonymise them into `"one model"`, `"two other studies"`).
+  At the same time, translate unit, statistical, and geological shorthand into
+  ordinary English (`million years` instead of `Myr`, `billion years` instead
+  of `Gyr`, plain glosses for abbreviations or era names at first use).
 - **Define every term and introduce every quantity before using it.** Test each
   sentence against Barry's double standard: a general reader should never be
   confused, and a specialist should never be irked by sloppy imprecision.

@@ -36,16 +36,22 @@ notes; surface the Cut List, Term Map, and `[TODO]` flags in the final
      with its CI as one) per Results/Discussion paragraph.
    - *Table/Supplement-only numbers:* parallel metrics, intermediate grid cells,
      secondary sensitivity runs, per-case diagnostics.
-   - *Explicit Cut List:* list each substantive result, diagnostic, or secondary
-     caveat intentionally omitted from the main text and name its destination
-     (Table, Supplement, Agent Guide, or Ledger). A blank cut list means
-     selection has not happened.
+   - *Explicit Cut List (with an anti-over-pruning floor):* list each secondary
+     diagnostic, parallel metric, or subordinate caveat intentionally omitted
+     from main text and name its destination (Table, Supplement, Agent Guide,
+     or Ledger). A blank cut list means selection has not happened. Conversely,
+     do **not** over-prune: keep primary substantive comparisons, decisive
+     quantitative anchors (counts, ratios, key thresholds), and concrete names
+     of models, species, sites, or datasets in the prose. Never anonymise named
+     entities into vague stand-ins (`"one model"`, `"two other studies"`).
 5. **Canonical Term Sheet:**
    - *Owned by audience:* standard disciplinary terms needing no gloss.
    - *Define on first use:* unfamiliar terms and study-specific quantities
      (recording the exact plain definition and what is counted against what).
-   - *Keep out of prose:* private repo/script labels, internal filenames, and
-     drafting-history jargon (`review-stage`, `run_v3`).
+   - *Keep out of prose:* private repo/script labels, internal filenames,
+     drafting-history jargon (`review-stage`, `run_v3`), and informal
+     working-note idioms or rhetorical shorthand that read awkwardly in a
+     published paper.
 
 ## 2. Argument-Ordered Paragraph Skeleton
 
@@ -97,14 +103,24 @@ After drafting (and writing the Abstract last), run four checks:
 1. **Expansion audit against the Skeleton:** Re-read each paragraph against its
    skeleton line. Cut any unscheduled numbers, repeated caveats, or extra
    parenthetical detours that crept in while drafting.
-2. **Provenance and fidelity check:** Verify every number, sign, unit,
-   citation key, and figure/table pointer directly against the evidence pack
-   (and run `python3 scripts/draft_check.py <draft.md>` if shell access is
-   available). Confirm that:
+2. **Provenance, fidelity, and conditionality check:** Verify every number,
+   sign, unit, citation key, and figure/table pointer directly against the
+   evidence pack (and run `python3 scripts/draft_check.py <draft.md>` if shell
+   access is available). Confirm that:
    - No figure or table pointer is attached to values that the display does not
      actually contain (if a planned display does not exist yet, mark it clearly
      as `[Planned Fig. X: ...]` in the Evidence Map and Drafting notes).
    - No citation key is invented; mark unverified references `[citation needed]`.
+   - **Compression did not distort scope or attribution:** check every merged
+     or tightened sentence for three common hazards:
+     1. *Entity conflation:* attributing a specific number or outcome from
+        Study/Model A to Studies A and B together.
+     2. *Conditionality hardening:* turning a conditional result (`under
+        assumption X`, `with either of two rules`, `remains open`) into an
+        unconditional verdict.
+     3. *Unsupported field-wide extrapolation:* adding unqualified generalities
+        (`almost none`, `constantly used`, `permanently unresolved`) that go
+        beyond the supplied evidence.
    - Sign-change wording (`turned positive`, `reversed`) holds for each cited
      period separately, and scientific status (`post hoc`, `exploratory`) is
      preserved without workflow diary phrasing.
