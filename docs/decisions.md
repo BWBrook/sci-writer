@@ -129,6 +129,35 @@ editorial authority to filter, select, reject and integrate them
   fixed all five `v0.4` whole-section regressions on the first pass, and `review`-mode checks
   confirmed zero `CRITICAL` inflation on `07` and a held-out CONSORT-style structured abstract.
 
+## 2026-12-16: `sci-draft` Iteration 1 Track B (`terra_prisca`) verdicts, AI-tic catches, and human-eval scale limit (Barry & Neon)
+
+Completed Track B blind evaluation of `skill/sci-draft/` `v0.1.0-dev` vs undirected baseline across
+Gemini 4 Neon and OpenAI Codex Terra (`gpt-6.1-terra`) on `BWBrook/terra_prisca` (6 model families,
+9 papers; both journal article and two-page brief), audited blind by OpenAI Codex Sol (`gpt-6.2-sol`)
+and scored blind by Barry across 6 complete sections (`evals/sci-draft/results/iter-01-terra-prisca.md`):
+
+- **Overall result:** Barry split **3–3** (`Neon 2–1 with`, `Terra 1–2 with`); Sol scored **3–1 `with`**
+  (**2–0 `with` on briefs**, 1–1 on articles). On Neon, `sci-draft` sharply cut sentence bloat and AI
+  punctuation (`29.3 -> 20.1` w/sent, `16 -> 0` em-dashes, `63 -> 8` semicolons, `4 -> 0` brief bold
+  bullets), whereas Terra was already concise at baseline (`17.6` w/sent) and over-pruned concrete
+  anchors and model names under the Cut List.
+- **Human-eval scale limit confirmed (Barry):** "This was a LOT of prose for me to work through. Too
+  much really... this workflow is [not] really scalable to my attention, alas :( My overall impression
+  is that they were all rather good though, haha." Future `sci-draft` human passes must stay small
+  (2–3 targeted short pairs, ~1,500–2,000 words total), offloading full-manuscript fidelity and
+  structural auditing to cross-lab agents (`Sol` / `Opus`) and mechanical scripts, and testing on raw
+  multi-file evidence packs rather than pre-polished synthesis essays.
+- **Exact-words phrasing catches (`p01`, `p02`):** Barry flagged `"confirms what the archiving buys"`,
+  `"without foresight"`, `"four-decimal polynomial shifts"`, and `"what the printed record leaves open"`
+  as AI tics or unclear jargon. Several were lifted verbatim from informal working prose in
+  `docs/synthesis.md`, confirming that `sci-draft` v0.2 must translate working-note idioms into plain
+  scientific prose, keep unglossed technical shorthand out of the Abstract, add an anti-over-pruning /
+  named-entity floor (for concise models like Terra), and add a Step 4 conditionality-preservation
+  check (for compressing models like Neon).
+- **Early shared-skill rollout approved (Barry):** Installed `sci-draft` `v0.1.0-dev` into
+  `~/.claude/skills/sci-draft/` (`7a5e32e`) and synced `mini` so active projects can use it immediately
+  and receive future iterations automatically via `claude-config-sync`.
+
 ## 2026-12-06: held-out three-lab `dsipa-dev` validation, `sci-edit` v1.0.0 freeze, and single-source install (Barry & Neon)
 
 Validated `sci-edit` `v0.5.0-rc` on an untouched 4,559-word manuscript (`BWBrook/dsipa-dev@fdbad64`
