@@ -162,6 +162,18 @@ note says happened to the manuscripts: each slip the audit found became a new ru
   `~/.claude/skills/sci-draft/` (Claude, Codex, Gemini, and `mini`), and aligned `research-advisor`
   Stages A3a and A5 cleanly (adding scientist brief-prose/table verification at Stage A5).
 
+## 2026-12-16: `sci-edit` v1.1.0 synced back to `sci-writer` and `research-advisor` Track A aligned (Barry & Neon)
+
+- **Sync:** Synced the streamlined `sci-edit` **`v1.1.0`** (`claude-config@ebfe7bc`, 12 December
+  2026 — removing rigid mode-table templates while keeping scientific/editorial safeguards and
+  `scripts/diff_invariants.py`) from `~/.claude/skills/sci-edit/` back into `skill/sci-edit/` so the
+  public repository matches the installed skill byte-for-byte.
+- **Cross-repo alignment:** Updated `skill/sci-draft/SKILL.md` (both here and in `~/.claude`) and
+  `BWBrook/research-advisor` Track A (`e4a7356`) to replace stale v0.1/v1.0 wording (`3-tier Number
+  Budget`, backticked `` `review` ``/`` `rescue` `` mode flags, redundant `audit-ai-writing` at A3b)
+  with `sci-draft` Full/Light mode interface contracts, plain `sci-edit` review-only/direct-rescue
+  phrasing, and Stage A4 ingestion of `FINAL-coverage.md` (Headline Crosswalk and Cut List).
+
 ## 2026-12-16: `sci-draft` Iteration 2 Track A (`silurian_plants` F3 raw ledger) verdicts and Abstract-caveat rule (Barry & Neon)
 
 Completed lean Track A blind evaluation of `skill/sci-draft/` `v0.2.0-dev` (`7ccb316`) vs undirected

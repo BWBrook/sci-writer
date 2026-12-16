@@ -67,8 +67,8 @@ Complete Step 1 (and Step 2 in Full mode) before writing manuscript prose:
    context), and write the handover (Headline Crosswalk, Cut List, Term Map,
    `[TODO]`s) to the caller's coverage file (such as `FINAL-coverage.md`) or a
    sidecar `<draft>-notes.md` (append `### Drafting notes` inline only in
-   chat-only replies). For post-draft editorial polish, prefer fresh-context
-   `sci-edit` in `review` mode so the lead writer keeps voice ownership; leave
+   chat-only replies). For post-draft editorial polish, prefer a fresh-context
+   `sci-edit` review pass so the lead writer keeps voice ownership; leave
    exhaustive numerical and estimand auditing to downstream review lanes.
 
 ## Five non-negotiable guardrails

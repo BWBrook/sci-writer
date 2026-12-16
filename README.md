@@ -19,11 +19,12 @@ subject here.
 - [`docs/decisions.md`](docs/decisions.md): what has been decided, and by whom.
 - [`docs/process.md`](docs/process.md): the process proposed here: who writes, in what stages, with
   what checks.
-- [`skill/sci-edit/`](skill/sci-edit/): editorial review and AI-draft rescue skill (**v1.0.0**,
-  validated across four blind snippet iterations, an eight-model external review, and a held-out
-  three-lab full-manuscript evaluation on `BWBrook/dsipa-dev`; includes bundled
-  `scripts/diff_invariants.py`, installed globally via `~/.claude/skills/sci-edit`, and complements
-  `BWBrook/research-advisor`).
+- [`skill/sci-edit/`](skill/sci-edit/): editorial review and prose-rescue skill (**v1.1.0**,
+  validated at v1.0.0 across four blind snippet iterations, an eight-model external review, and a
+  held-out three-lab full-manuscript evaluation on `BWBrook/dsipa-dev`, then condensed on 12 December
+  2026 to keep entry-point and reference guidance focused on editorial decisions and evidence;
+  includes bundled `scripts/diff_invariants.py`, installed globally via `~/.claude/skills/sci-edit`,
+  and complements `BWBrook/research-advisor`).
 - [`evals/sci-edit/`](evals/sci-edit/): snippet evaluation packs (Iteration 1 review + rescue
   baseline, plus Iterations 2–4 single-paragraph micro-eval packs `m01–m18` harvested from public
   `BWBrook` repositories), deterministic Tier 1 checks, and a blinded diff-highlighted HTML scorer.
@@ -38,7 +39,7 @@ subject here.
   `external-review-synthesis.md`), blinded side-by-side HTML A/B scorer
   (`tools/build_draft_scorer_html.py`), and the common multi-model external review prompt.
 - [`skill/sci-writer/`](skill/sci-writer/): earlier omnibus process skill (draft 0.3, kept as
-  reference while the two-skill `sci-edit` / `sci-draft` split is developed).
+  historical reference now that the two-skill `sci-edit` / `sci-draft` split has shipped).
 - [`examples/rc-dates/`](examples/rc-dates/): the first test, composing an article afresh against
   editing it in place, with five writers.
 - [`docs/sources/`](docs/sources/): summaries of the published guidance and evidence.
@@ -50,7 +51,8 @@ subject here.
   after rewriting.
 - [`AGENTS.md`](AGENTS.md): how agents work in this repository.
 
-The repository is at its founding stage and will be built by iteration.
+Both core skills (`sci-edit` v1.1.0 and `sci-draft` v1.0.0) are released and installed; guidance and
+evaluations continue to evolve by iteration.
 
 ## How this work is done
 
@@ -95,7 +97,10 @@ repaired `scripts/draft_check.py`, verified cross-lab portability with Claude So
 `dwarf_nova`, stamped `sci-draft` v1.0.0, and installed it as a shared skill across Claude, Codex,
 and Gemini.
 
-OpenAI Codex (GPT-6) condensed the repository instructions on 12 December 2026.
+OpenAI Codex (GPT-6) condensed the repository instructions on 12 December 2026. On 16 December 2026
+Google Gemini 4 Neon synced the streamlined `sci-edit` v1.1.0 (`BWBrook/claude-config@ebfe7bc`,
+12 December 2026) back into `skill/sci-edit/` and aligned `sci-draft` and `BWBrook/research-advisor`
+Track A cross-references.
 
 ## Citation
 
