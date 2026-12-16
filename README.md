@@ -32,8 +32,10 @@ subject here.
   journal articles and two-page plain-language briefs from settled evidence (Decision Blueprint,
   Claim Index, Explicit Cut List with anti-over-pruning floor, Argument-Ordered Paragraph Skeleton,
   unified voice composition, subject/conditionality audit, and bundled `scripts/draft_check.py`).
-- [`evals/sci-draft/`](evals/sci-draft/): Track B and Track A *de novo* drafting evaluation tools,
-  including a strictly blinded side-by-side HTML A/B scorer (`tools/build_draft_scorer_html.py`).
+- [`evals/sci-draft/`](evals/sci-draft/): Track B and Track A *de novo* drafting evaluations
+  (`results/iter-01-terra-prisca.md`, `iter-02-silurian-f3.md`, `v03-sol-check.md`), blinded
+  side-by-side HTML A/B scorer (`tools/build_draft_scorer_html.py`), and the common multi-model
+  external review prompt (`external-review-prompt.md`).
 - [`skill/sci-writer/`](skill/sci-writer/): earlier omnibus process skill (draft 0.3, kept as
   reference while the two-skill `sci-edit` / `sci-draft` split is developed).
 - [`examples/rc-dates/`](examples/rc-dates/): the first test, composing an article afresh against
