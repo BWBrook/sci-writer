@@ -1,11 +1,11 @@
 # Common External Review Prompt for `sci-draft` (v0.3.0-dev)
 
 Designed for independent threads across **Fable, Opus, Sonnet, Astra, Sol, Terra, Carbon, and Hydrogen** (or whichever subset you choose).
-Copy everything below the horizontal rule verbatim into each fresh thread.
+Either paste the short launcher prompt below or copy everything below the horizontal rule into each fresh thread.
 
 ---
 
-Please conduct an independent, read-only editorial and technical review of our draft Agent Skill **`sci-draft` (v0.3.0-dev)** in `/Users/bwbrook/work/sci-writer` (`BWBrook/sci-writer`, branch `main`). Do not edit any files in the repository.
+Please conduct an independent editorial and technical review of our draft Agent Skill **`sci-draft` (v0.3.0-dev)** in `/Users/bwbrook/work/sci-writer` (`BWBrook/sci-writer`, branch `main`). Treat `/Users/bwbrook/work/sci-writer` as strictly **read-only** (do not edit any files in the repository), and write your finished review to the shared folder outside the repository as specified under **Delivery** below.
 
 ### Context and scope
 
@@ -54,9 +54,11 @@ Consider whichever angles matter most to you — for example:
 - **Script quality (`scripts/draft_check.py`):** Any false positives, missed edge cases, or over-specific regexes (such as `BRIEF_SHORTHAND_RE`) that should be fixed or simplified?
 - **Optional concrete probe:** If a specific rule looks fragile, feel free to test or illustrate how a literal-minded agent would trip over it.
 
-### Output format
+### Delivery & output format
 
-Keep your review concise, direct, and high-signal (~600–1,200 words). Start by naming your **model/system** so cross-lab patterns can be tracked, then use whatever structure best serves your critique — ideally covering:
+- **Where to save:** Write your review as a Markdown file to `/Users/bwbrook/shared/sci-writer/sci-draft_review_<model>.md`, using your lowercase short model name (`fable`, `opus`, `sonnet`, `astra`, `sol`, `terra`, `carbon`, `hydrogen` — e.g., `sci-draft_review_opus.md`). If you run an optional concrete probe and save supporting artefacts, place them in `/Users/bwbrook/shared/sci-writer/sci-draft_review_<model>_evidence/`.
+- **Strict independence:** Do **not** read any other `sci-draft_review_*` files in `/Users/bwbrook/shared/sci-writer/` before writing your review, and do **not** modify any file inside `/Users/bwbrook/work/sci-writer`.
+- **Format:** Keep your review concise, direct, and high-signal (~600–1,200 words). Start by naming your **model/system** (including model ID/version if known) so cross-lab patterns can be tracked, then use whatever structure best serves your critique — ideally covering:
 1. **Overall verdict** (3–5 sentences: what works best, what worries you most, and whether `v0.3` is close to `v1.0` or needs structural simplification).
 2. **Highest-leverage changes (ranked, up to 5)** — explicitly include things to **delete or simplify**, not only things to add; cite file and section.
 3. **Domain-generality, cross-model, and `research-advisor` seam risks.**
