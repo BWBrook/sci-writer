@@ -129,6 +129,39 @@ editorial authority to filter, select, reject and integrate them
   fixed all five `v0.4` whole-section regressions on the first pass, and `review`-mode checks
   confirmed zero `CRITICAL` inflation on `07` and a held-out CONSORT-style structured abstract.
 
+## 2026-12-16: nine-model external review adjudicated, `sci-draft` v1.0.0 frozen, synced, and wired (Barry & Neon)
+
+Barry commissioned nine independent read-only reviews of `sci-draft` `v0.3.0-dev` across three labs
+(Claude Opus 5.5, Fable 5.2, and Sonnet 5.5; OpenAI Codex Astra, Sol, and Terra; Google Gemini 4
+Carbon, Hydrogen, and a fresh Neon thread) and gave Neon editorial authority to adjudicate them
+(`evals/sci-draft/results/external-review-synthesis.md`). Barry highlighted Opus's central warning:
+"Opus was particularly insightful IMO, in this observation --- something to guard against: 'Verdict:
+the core idea is right: decide what the argument is, which section owns each claim and which numbers
+belong in the prose before writing anything. But v0.2 and v0.3 did to the skill what the founding
+note says happened to the manuscripts: each slip the audit found became a new rule.'"
+
+- **Adopted into `v1.0.0`:** Pruned skill bloat by 28% (`4,367 -> 3,146` words across four files,
+  zero em-dashes, zero domain-specific leaks) by single-sourcing guardrails in `SKILL.md` and
+  deleting the 28-line Step 4 micro-audit treatise; added interpretation contracts (`estimands.md`)
+  and verbatim `Measured quantity` to the Claim Index plus a handover **Headline Crosswalk**;
+  generalised the no-disclaimer-ending rule across Abstract, Discussion, and Brief (dropping
+  compulsory positive recommendations on null/bound studies); made planning proportional (**Full**
+  vs **Light** mode, skipping Methods and importing locked spines); routed handover notes to
+  sidecars (`FINAL-coverage.md` / `<draft>-notes.md`) so buildable files stay clean; aligned
+  `brief-craft.md` with `living-paper`'s two-page A4 spec (including metadata/displays, putting
+  limits before implications, dropping template headings, permitting logged textbook glosses);
+  generalised `article-craft.md` across Empirical, Methods/Software, and Synthesis/Perspective
+  papers; and fixed all 12 verified parsing/counting edge cases in `scripts/draft_check.py`
+  (including CSL-YAML `refs.yaml`, CI numeral collapsing, brief table words, and domain-general
+  undefined-acronym checks).
+- **Pre-freeze cross-lab non-palaeo verification:** Ran Claude Sonnet 5.5 (previously untested lab)
+  on held-out astrophysics (`dwarf_nova`, `with` vs `no-skill`); `claude-with` produced a crisp
+  209w Abstract, 778w+20w-table Brief (`0` dashes, `0` bold bullets, `0` warnings, study-specific
+  headings, limits before implications), and complete sidecar Headline Crosswalk/Cut List.
+- **Freeze & install:** Stamped `skill/sci-draft/` **`v1.0.0`**, synced globally via
+  `~/.claude/skills/sci-draft/` (Claude, Codex, Gemini, and `mini`), and aligned `research-advisor`
+  Stages A3a and A5 cleanly (adding scientist brief-prose/table verification at Stage A5).
+
 ## 2026-12-16: `sci-draft` Iteration 2 Track A (`silurian_plants` F3 raw ledger) verdicts and Abstract-caveat rule (Barry & Neon)
 
 Completed lean Track A blind evaluation of `skill/sci-draft/` `v0.2.0-dev` (`7ccb316`) vs undirected

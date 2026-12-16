@@ -2,145 +2,114 @@
 name: sci-draft
 description: >
   Draft clear, rigorous scientific journal articles and two-page plain-language
-  briefs from settled evidence (claims ledgers, synthesis documents, summary
-  tables, figures, and verified bibliographies). Designed for frontier AI
-  writers composing de novo so a human reader can finish the draft in one
-  sitting without defensive caveat bloat, spreadsheet prose, or repository-order
-  narration. Complements `sci-edit`, `living-paper`, and `research-advisor`
-  (Tracks A, B, and C). Do not use to invent analyses, run new experiments, or
-  lightly copy-edit an existing manuscript (use `sci-edit` for editing).
+  briefs de novo from settled evidence (claims ledgers, interpretation
+  contracts, synthesis notes, summary tables, figures, and verified
+  bibliographies). Built for frontier AI writers so a senior scientist can read
+  the draft in one sitting without defensive caveat bloat, spreadsheet prose,
+  or repository-order narration. Complements `sci-edit`, `living-paper`, and
+  settled-evidence workflows such as `research-advisor`. Do not use to invent
+  analyses, run new experiments, or lightly copy-edit an existing manuscript
+  (use `sci-edit` for editing).
 license: CC-BY-SA-4.0
 metadata:
-  version: "0.3.0-dev"
+  version: "1.0.0"
   repository: https://github.com/BWBrook/sci-writer
   attribution: >
     Built from BWBrook/sci-writer principles (Barry W. Brook), adapted from
     structured planning methods (Brown, Pressland & Rogers 1993; Brook & Buettel
     2023) and corpus-grounded claim-index and number-budget concepts from
-    gulucaptain/best-paper-writing-skill (CC BY 4.0), stripped of promotional
-    conference hype.
+    gulucaptain/best-paper-writing-skill (CC BY 4.0).
 ---
 
 # sci-draft: Composing Scientific Articles and Two-Page Briefs from Settled Evidence
 
-Write a first draft a busy senior scientist can read in one sitting, spending
-their margin comments on the science rather than rescuing the prose.
+Write a first draft a busy senior scientist wants to read in one sitting,
+spending their margin comments on the science rather than rescuing the prose.
 
 Write "in a careful, deliberative and measured hand, with a view to
 communicative scientific clarity rather than an inclination towards rhetorical
 flourish" (Barry W. Brook).
 
-## Why frontier-agent first drafts fail (and what this skill changes)
+The core intervention is **selection and structure before prose**: decide what
+carries the argument, what belongs in tables or the supplement, and which
+section owns each claim before writing sentences.
 
-Human students struggle to get words on the page. Frontier AI agents have the
-opposite failure mode: they produce fluent text effortlessly, but mirror the
-repository's folder chronology, give every ledger entry equal weight, read
-tables aloud in prose, repeat caveats in four sections, and write without
-giving the reader a concrete object to picture.
+## Choose the product and mode
 
-This skill replaces student-style multi-stage prose expansion with **selection
-and structure before prose**: decide what belongs in the argument, what goes
-to tables or the supplement, and which paragraph owns each claim before writing
-a sentence.
-
-## Choose the product
-
-| Product | Reader | Target scale | Load |
+| Product / task | Mode | Target scale | Load |
 |---|---|---|---|
-| **Journal article** (empirical, methods, or synthesis/perspective) | Semi-specialist in the broader field (e.g., *Proc. R. Soc. B*, *New Phytologist*, *Global Change Biology*, *Methods in Ecology and Evolution*) | Venue limit (default 3,000–5,500 words unless specified) | [blueprint-and-audit.md](references/blueprint-and-audit.md) + [article-craft.md](references/article-craft.md) |
-| **Two-page plain-language brief** | Any curious non-specialist (scientist from another field, policymaker, student, journalist) | Strictly two A4 pages (~750–950 prose words + 1–2 display items) | [blueprint-and-audit.md](references/blueprint-and-audit.md) + [brief-craft.md](references/brief-craft.md) |
-| **Both products from one evidence pack** | Both audiences from one shared ledger | Draft the article first, then compose the brief fresh from the blueprint (never shrink the abstract) | Load all three references |
+| **Journal article** (empirical, methods/software, or synthesis/perspective) | **Full** | Venue limit (default 3,000–5,500 words) | [blueprint-and-audit.md](references/blueprint-and-audit.md) + [article-craft.md](references/article-craft.md) |
+| **Two-page plain-language brief** | **Light** | Strictly <= 2 rendered A4 pages (incl. displays & metadata; ~650–850 prose words with 1 display) | [blueprint-and-audit.md](references/blueprint-and-audit.md) (§1 Light, §3) + [brief-craft.md](references/brief-craft.md) |
+| **Both products from one pack** | **Full + Light** | Draft the article first, then compose the brief fresh from the same Claim Index | Load all three references |
+| **Single section or multi-arc exploration** (e.g. `research-advisor` Stage A2) | **Light** | Caller target | [blueprint-and-audit.md](references/blueprint-and-audit.md) (§1 Light) + relevant craft file |
 
-## Four-step drafting workflow
+## Four-step workflow
 
-Do not write manuscript prose until Step 2 is settled.
+Complete Step 1 (and Step 2 in Full mode) before writing manuscript prose:
 
 1. **Evidence intake and Decision Blueprint** ([blueprint-and-audit.md](references/blueprint-and-audit.md) §1):
-   Read the evidence pack (figures, primary tables, claims ledger, synthesis
-   notes, verified bibliography). When reconstructing an existing paper (Track
-   A), treat the old draft strictly as a fact source, never as a sentence
-   template. Produce a compact blueprint:
-   - Audience, venue, and article type.
-   - One core question, positive main message (`<= 30` words), central tension,
-     and the concrete physical or empirical object the reader should picture.
-   - **Claim Index ("one claim, one place"):** the 3–5 headline claims mapped
-     to exact evidence, strongest supported wording, essential scope bound, and
-     the single body section that owns each claim.
-   - **Explicit Cut List & 3-tier Number Budget:** separate *headline*,
-     *supporting* (prose), and *table/supplement-only* numbers, and list every
-     substantive item intentionally kept out of main text with its destination.
-     An empty cut list means selection has not happened. Cut redundant
-     diagnostics and secondary caveats, never decisive quantitative anchors or
-     concrete entity names.
-   - **Canonical Term Sheet:** one fixed name per entity, metric, or zone;
-     mark terms to define at first use and internal repo dialect to keep out.
-2. **Argument-ordered Paragraph Skeleton** ([blueprint-and-audit.md](references/blueprint-and-audit.md) §2):
-   Skip intermediate section abstracts. Write one line per paragraph: target
-   words, the reader's question at that point, the point that answers it,
-   evidence/display pointer, permitted prose numbers (typically `<= 2–3`), and
-   any bound without which the point would mislead. Order Results by scientific
-   importance, not by repo, script, or alphabetical model order. Check that the
-   points read in sequence tell the whole argument.
-3. **Compose fresh in one unified voice** ([article-craft.md](references/article-craft.md) or [brief-craft.md](references/brief-craft.md)):
-   Write each paragraph directly from its skeleton line. Go back to the
-   evidence pack only to verify scheduled facts; refuse unscheduled numbers and
-   caveats unless you update the skeleton first. Write the **Abstract last**
-   from the settled body. Defer inline `living-paper` claim bindings
-   (`[value]{.C01}`) until after the prose settles (or attach them cleanly in
-   Step 4) so sentences follow the argument rather than the binding spans.
-4. **Self-audit, conditionality check, and handover** ([blueprint-and-audit.md](references/blueprint-and-audit.md) §3):
-   Re-read against the blueprint, run the bundled mechanical checker when shell
-   access is available, verify every number, condition, entity attribution,
-   citation key, and display pointer against the evidence pack, and deliver the
-   draft alongside a concise `### Drafting notes` handover (Cut List, Canonical
-   Term Map, Evidence Map, and any `[TODO]` items). For post-draft prose
-   polishing, follow `sci-edit`.
+   Read primary outputs, figures, claims ledger, interpretation contract (such
+   as `estimands.md`), and verified bibliography first. If earlier drafts exist,
+   harvest verified facts or strong structural moves without copying or
+   patchwork-stitching prose; if the caller supplies a locked macro-spine,
+   import it directly.
+2. **Proportional Argument Plan** ([blueprint-and-audit.md](references/blueprint-and-audit.md) §2):
+   In Full mode, sketch one compact beat per Results and Discussion paragraph
+   (skipping Methods) and verify that reading the beats tells the whole story.
+   Skip paragraph plans in Light mode.
+3. **Compose fresh in one voice** ([article-craft.md](references/article-craft.md) or [brief-craft.md](references/brief-craft.md)):
+   Write body sections first in connected prose and compose the **Abstract
+   last** from the settled body. Defer inline claim/value markup
+   (`[value]{.C01}`) until final integration unless directly requested.
+4. **Writer self-check and handover** ([blueprint-and-audit.md](references/blueprint-and-audit.md) §3):
+   Cross-check headline wording against the Claim Index, run `draft_check.py`
+   when shell access is available, run a cold read (ideally in a fresh
+   context), and write the handover (Headline Crosswalk, Cut List, Term Map,
+   `[TODO]`s) to the caller's coverage file (such as `FINAL-coverage.md`) or a
+   sidecar `<draft>-notes.md` (append `### Drafting notes` inline only in
+   chat-only replies). For post-draft editorial polish, prefer fresh-context
+   `sci-edit` in `review` mode so the lead writer keeps voice ownership; leave
+   exhaustive numerical and estimand auditing to downstream review lanes.
 
-## Non-negotiable guardrails
+## Five non-negotiable guardrails
 
-1. **Zero fabrication.** Never invent results, numbers, baselines, table
-   contents, or citation keys. Where an essential value or reference is absent
-   from the supplied evidence, write `[TODO: verify ...]` or `[citation needed]`
-   and list it in `### Drafting notes`.
-2. **Calibrated, honest claims with the exact subject intact.** State the
-   strongest claim the evidence genuinely supports, paired inline with its
-   decisive condition. Tightening prose or simplifying for a brief must never
-   change *what* was measured or bounded (a combined product is not one factor
-   alone; an endpoint on a detection window is not an origin; a conditional
-   requirement is not an observed historical trend). A disclaimer later never
-   rescues a swapped noun. Keep association distinct from causation,
-   inconclusive intervals spanning zero distinct from "no effect", and never
-   round across zero or a statistical threshold (`0.047` -> `0.05`). Unlike
-   ML-conference skills, **never hide material limitations or mixed results**
-   to sell the paper.
-3. **Define before use and picture the real thing.** Define every unfamiliar
-   term at first use, introduce every quantity before citing it (what is
-   counted, against what), and anchor the opening in a concrete, verified
-   physical, biological, or computational object without inventing a tidy
-   chronology or narrative sequence that the data do not establish.
-4. **Active voice by role and restraint.** Use first-person active voice (`We
-   measured`, `We tested`) for author actions and decisions; put the
-   phenomenon, organism, or model as subject of findings (`Warming raised...`,
-   `Canopy shading reduced...`). Keep routine passives in Methods
-   where the actor is irrelevant. Preserve the requested spelling variety
-   (default British in `BWBrook` repositories). Prefer occasional parentheses
-   over em-dashes; keep em-dashes and semicolons rare; moderate rhetorical
-   clusters without banning individual words or technical terms.
-5. **Preserve scientific status and plain phrasing, strip workflow diary.**
-   Keep `pre-specified`, `post hoc`, `exploratory`, and `illustrative`
-   distinctions visible in plain scientific terms; leave internal repo/review
-   plumbing (`during review`, fixed script paths, unchanged reruns) out of the
-   manuscript prose. Translate informal working-note catchphrases into literal
-   scientific English rather than echoing them verbatim.
+1. **Zero fabrication.** Every result, number, display content, and citation
+   key comes from the supplied evidence; mark genuine gaps `[TODO: ...]` or
+   `[citation needed]`. Plain textbook glosses for non-specialist readers are
+   permitted when logged in the handover for verification.
+2. **Exact subject and honest calibration.** Keep each claim's computed
+   quantity, decisive condition, and threshold side intact when tightening or
+   translating into plain prose: always ask *"Does the comparison still hold at
+   the precision the reader sees?"* Keep association distinct from causation,
+   inconclusive intervals distinct from equality, and material limitations
+   visible; never round across zero, a statistical threshold, or a study
+   boundary.
+3. **Concrete, literal, defined before use.** Anchor openings in a verified
+   physical, empirical, or computational object (never an invented chronology
+   or hollow metaphor), define unfamiliar terms on first use, and introduce
+   every quantity before citing it.
+4. **Active voice by role and stylistic restraint.** Use first-person active
+   voice (`We measured`, `We tested`) for the authors' own work (never turning
+   another team's study into `"we"` in a synthesis), put the phenomenon or
+   model as subject of findings (`Warming reduced...`), and keep routine
+   passives in Methods. Follow the repo or venue spelling variety (British by
+   default in `BWBrook` repos). Prefer occasional parentheses over em-dashes;
+   avoid stacked `"not X, but Y"` pivots, announce-then-explain colons,
+   bold-lead-in bullet dumps, and rhetorical filler, moderating clusters
+   without banning technical terms.
+5. **Scientific status, plain phrasing.** Preserve `pre-specified`, `post hoc`,
+   `exploratory`, and `illustrative` distinctions in plain scientific words;
+   strip internal workflow diary (`during review`, script paths, unchanged
+   reruns) and translate colloquial working-note catchphrases into literal
+   scientific English.
 
 ## Optional mechanical self-check
 
-With shell access, run the bundled zero-dependency checker on your draft before
-handing it over (supply `--bib` if a `.bib` file is available, and `--brief`
-for a two-page plain-language brief):
+With shell access, run the zero-dependency checker from the installed skill
+directory (supports both `.bib` and CSL-YAML `refs.yaml`):
 
 ```bash
-python3 scripts/draft_check.py <draft.md> [--bib refs.bib] [--brief]
+python3 ~/.claude/skills/sci-draft/scripts/draft_check.py <draft.md> [--bib refs.yaml] [--brief]
 ```
 
 Treat counts strictly as places to inspect, never as numerical targets.

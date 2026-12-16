@@ -27,15 +27,16 @@ subject here.
 - [`evals/sci-edit/`](evals/sci-edit/): snippet evaluation packs (Iteration 1 review + rescue
   baseline, plus Iterations 2–4 single-paragraph micro-eval packs `m01–m18` harvested from public
   `BWBrook` repositories), deterministic Tier 1 checks, and a blinded diff-highlighted HTML scorer.
-- [`skill/sci-draft/`](skill/sci-draft/): *de novo* drafting skill (**v0.3.0-dev**, installed
-  globally via `~/.claude/skills/sci-draft` and ready for multi-model external review) for composing
-  journal articles and two-page plain-language briefs from settled evidence (Decision Blueprint,
-  Claim Index, Explicit Cut List with anti-over-pruning floor, Argument-Ordered Paragraph Skeleton,
-  unified voice composition, subject/conditionality audit, and bundled `scripts/draft_check.py`).
+- [`skill/sci-draft/`](skill/sci-draft/): *de novo* drafting skill (**v1.0.0**, validated across
+  Track B `BWBrook/terra_prisca`, Track A `BWBrook/silurian_plants` Study F3, a nine-model
+  independent cross-lab external review, and a held-out Claude Sonnet 5.5 astrophysics verification
+  on `dwarf_nova`; includes bundled `scripts/draft_check.py`, installed globally via
+  `~/.claude/skills/sci-draft`, and complements `sci-edit`, `living-paper`, and
+  `BWBrook/research-advisor`).
 - [`evals/sci-draft/`](evals/sci-draft/): Track B and Track A *de novo* drafting evaluations
-  (`results/iter-01-terra-prisca.md`, `iter-02-silurian-f3.md`, `v03-sol-check.md`), blinded
-  side-by-side HTML A/B scorer (`tools/build_draft_scorer_html.py`), and the common multi-model
-  external review prompt (`external-review-prompt.md`).
+  (`results/iter-01-terra-prisca.md`, `iter-02-silurian-f3.md`, `v03-sol-check.md`,
+  `external-review-synthesis.md`), blinded side-by-side HTML A/B scorer
+  (`tools/build_draft_scorer_html.py`), and the common multi-model external review prompt.
 - [`skill/sci-writer/`](skill/sci-writer/): earlier omnibus process skill (draft 0.3, kept as
   reference while the two-skill `sci-edit` / `sci-draft` split is developed).
 - [`examples/rc-dates/`](examples/rc-dates/): the first test, composing an article afresh against
@@ -83,7 +84,16 @@ as a shared skill. On 6 December 2026 Google Gemini 4 Neon drafted `skill/sci-dr
 and `evals/sci-draft/tools/build_draft_scorer_html.py`, and ran Iteration 1 Track B controlled
 blind drafting on `BWBrook/terra_prisca` across Gemini 4 Neon and OpenAI Codex Terra
 (`gpt-6.1-terra`), with blinded cross-lab fidelity and cold-reader auditing by OpenAI Codex Sol
-(`gpt-6.2-sol`).
+(`gpt-6.2-sol`). On 16 December 2026 Google Gemini 4 Neon refined `sci-draft` through `v0.2` and
+`v0.3` across a Track A raw-evidence evaluation on `BWBrook/silurian_plants` Study F3 (Neon and
+Terra drafting; Codex Sol auditing; Barry scoring blind). Nine independent external reviews across
+three labs then critiqued `v0.3.0-dev` — Claude Opus 5.5, Fable 5.2, and Sonnet 5.5 (Anthropic);
+Codex Astra (`gpt-6.3-astra`), Sol (`gpt-6.2-sol`), and Terra (OpenAI); and Gemini 4 Carbon,
+Hydrogen, and a fresh Neon thread (Google). Gemini 4 Neon adjudicated all nine reviews
+(`evals/sci-draft/results/external-review-synthesis.md`), cut skill bloat by 28% to 3,146 words,
+repaired `scripts/draft_check.py`, verified cross-lab portability with Claude Sonnet 5.5 on
+`dwarf_nova`, stamped `sci-draft` v1.0.0, and installed it as a shared skill across Claude, Codex,
+and Gemini.
 
 OpenAI Codex (GPT-6) condensed the repository instructions on 12 December 2026.
 
